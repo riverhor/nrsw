@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152c3d">
+  <meta name="description" content="Explore how NRSW uses field evidence to detect forgery in a registered document layout.">
+  <meta name="nrsw-prediction-api" content="https://thchien1224-nrsw-demo.hf.space" data-transport="gradio">
+  <title>NRSW · Document forgery detection</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./specimens/examples.js?model=field-classifiers" defer></script>
+  <script src="./locale.js?v=0.5.0" defer></script>
+  <script src="./demo.js?v=0.5.0" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#inspect" data-translate>Skip to the demo</a>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="brand" href="#top" aria-label="NRSW home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>NRSW</a>
+      <nav aria-label="Main navigation">
+        <a href="#inspect" data-translate>Demo</a>
+        <a id="evaluation-nav" href="#evaluation" hidden data-translate>Evaluation</a>
+        <a href="#method" data-translate>Method</a>
+        <a href="#use" data-translate>Use NRSW</a>
+        <a id="language-switch" href="?lang=zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Normal-Referenced Spectral Weighting</p>
+        <h1 id="title" data-translate>Document forgery detection</h1>
+        <p data-translate>Train a detector for a registered layout with a few labeled forgeries. See which fields carry local evidence and how a threshold calibrated on genuine documents affects the decision.</p>
+      </div>
+      <dl class="fit-summary" id="fit-summary" hidden>
+        <dt data-translate>Genuine training</dt><dd id="genuine-count"></dd>
+        <dt data-translate>Forged training</dt><dd id="forged-count"></dd>
+        <dt data-translate>Genuine calibration</dt><dd id="calibration-count"></dd>
+      </dl>
+    </section>
+
+    <section id="upload" class="upload workbench" aria-labelledby="upload-title">
+      <div id="sample-picker" class="sample-picker" hidden>
+        <h2 id="sample-title" data-translate>Try sample documents</h2>
+        <p id="sample-count"></p>
+        <div class="sample-actions" role="group" aria-labelledby="sample-title">
+          <button id="upload-random" class="quiet-button sample-primary" type="button" data-translate>Try a random sample</button>
+          <button id="upload-random-genuine" class="quiet-button" type="button" data-translate>Try an unaltered sample</button>
+          <button id="upload-random-forged" class="quiet-button" type="button" data-translate>Try an altered sample</button>
+        </div>
+        <details id="sample-filters" class="sample-filters" hidden>
+          <summary data-translate>Find an altered sample by field or technique</summary>
+          <div class="sample-filter-controls">
+            <div class="select-control"><label for="sample-field" data-translate>Edited field</label><select id="sample-field"></select></div>
+            <div class="select-control"><label for="sample-technique" data-translate>Edit technique</label><select id="sample-technique"></select></div>
+            <button id="upload-random-matching" class="quiet-button" type="button" data-translate>Try a matching sample</button>
+          </div>
+          <p id="sample-matches" role="status"></p>
+        </details>
+        <a id="evaluation-shortcut" href="#evaluation" hidden data-translate>Check this detector on held-out documents</a>
+      </div>
+      <div class="upload-heading">
+        <h2 id="upload-title" data-translate>Check your own document</h2>
+        <p id="upload-layout" data-translate>Use a clear image of the entire front of the Slovak identity card shown in this demo.</p>
+      </div>
+      <p id="upload-unavailable" data-translate>Live detection is unavailable here. Follow the local setup guide to check your own image.</p>
+      <button id="upload-retry" class="quiet-button" type="button" hidden data-translate>Connect again</button>
+      <form id="upload-form" hidden>
+        <div class="upload-controls">
+          <label class="file-label"><span data-translate>Choose image</span><input id="upload-file" type="file" accept="image/jpeg,image/png" aria-describedby="upload-size"></label>
+          <span id="upload-name" data-translate>No image selected</span>
+          <button id="upload-submit" class="upload-submit" type="submit" disabled data-translate>Run detection</button>
+        </div>
+        <p id="upload-size"></p>
+        <p id="upload-remote" hidden data-translate>Your image is sent to the inference server when you run detection.</p>
+      </form>
+      <p class="upload-status" id="upload-status" role="status" hidden></p>
+      <a id="upload-guide" href="https://github.com/riverhor/nrsw/blob/main/docs/training.md" data-translate>Local setup guide</a>
+    </section>
+
+    <section id="inspect" class="workbench" aria-labelledby="demo-title">
+      <div class="workbench-heading">
+        <div>
+          <p id="source-label" class="eyebrow">Example data</p>
+          <h2 id="demo-title" tabindex="-1" data-translate>Inspect a prediction</h2>
+        </div>
+        <div class="trace-controls">
+          <a href="#upload" data-translate>Check an image</a>
+          <label class="file-label"><span data-translate>Open prediction file</span><input type="file" id="trace-file" accept=".json,application/json"></label>
+          <button type="button" id="restore" class="quiet-button" hidden data-translate>Restore examples</button>
+        </div>
+      </div>
+      <p id="status" class="status" role="status" data-translate>Loading examples…</p>
+      <noscript><p class="status">Enable JavaScript to explore the example predictions.</p></noscript>
+      <div id="inspector" hidden>
+        <p id="dataset-scope" class="dataset-scope"></p>
+        <div class="control-strip">
+          <div class="select-control" id="source-control" hidden><label for="source-select" data-translate>Data</label><select id="source-select"></select></div>
+          <div class="select-control"><label for="example-select" data-translate>Document</label><select id="example-select"></select></div>
+          <div class="select-control"><label for="threshold-select" data-translate>Target false-positive rate</label><select id="threshold-select"></select></div>
+        </div>
+        <div class="decision" aria-live="polite">
+          <div class="decision-main">
+            <p class="eyebrow" data-translate>Model decision</p>
+            <output id="decision-value"></output>
+            <dl id="sample-label" class="sample-label" hidden>
+              <dt data-translate>Dataset label</dt><dd id="sample-label-value"></dd>
+            </dl>
+          </div>
+          <dl class="decision-values">
+            <div><dt data-translate>Forgery score</dt><dd id="score-value"></dd></div>
+            <div><dt data-translate>Threshold</dt><dd id="threshold-value"></dd></div>
+          </dl>
+          <p class="decision-note" data-translate>The threshold comes from separate genuine documents. A score above it flags the document for review.</p>
+          <button type="button" id="download" class="quiet-button" data-translate>Download this prediction</button>
+        </div>
+        <div class="inspection-grid">
+          <article class="document-panel" aria-labelledby="documents-title">
+            <div class="panel-heading"><h3 id="documents-title" data-translate>Documents</h3><span id="image-scope">Illustrations</span></div>
+            <div id="illustrations" class="document-pair">
+              <figure>
+                <div class="permit" id="reference-card" aria-label="Fictional reference card"></div>
+                <figcaption data-translate>Genuine reference</figcaption>
+              </figure>
+              <figure>
+                <div class="permit candidate" id="candidate-card" aria-label="Fictional example card"></div>
+                <figcaption id="candidate-caption">Selected example</figcaption>
+              </figure>
+            </div>
+            <div id="specimen-documents" class="specimen-documents" hidden></div>
+            <dl id="specimen-facts" class="specimen-facts" hidden></dl>
+            <p id="specimen-note" class="example-note" hidden></p>
+            <div class="selected-document" id="custom-document" hidden></div>
+            <p id="example-note" class="example-note"></p>
+            <p id="document-credit" class="document-credit" hidden></p>
+          </article>
+          <article class="evidence-panel" aria-labelledby="field-title">
+            <div class="panel-heading"><h3 id="field-title" data-translate>Field evidence</h3></div>
+            <table aria-describedby="evidence-help">
+              <thead><tr><th scope="col" data-translate>Field</th><th scope="col" data-translate>Weight</th><th scope="col" data-translate>Energy</th></tr></thead>
+              <tbody id="field-rows"></tbody>
+            </table>
+            <p id="evidence-help" class="muted">Energy and weight describe each field in the document classifier. The final score also considers the available field classifiers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluation" class="evaluation workbench" aria-labelledby="evaluation-title" hidden>
+      <h2 id="evaluation-title" data-translate>Held-out evaluation</h2>
+      <p id="evaluation-scope" class="evaluation-scope"></p>
+      <p id="evaluation-protocol" data-translate>The demonstration detector's thresholds were set using 500 separate genuine images. This table reports the observed error rates on its 96 held-out test images, giving equal weight to source groups within each class.</p>
+      <table id="evaluation-rates" aria-labelledby="evaluation-title" aria-describedby="evaluation-protocol">
+        <thead>
+          <tr>
+            <th scope="col" data-translate>False-positive target</th>
+            <th scope="col" data-translate>Detector</th>
+            <th scope="col" data-translate>Miss rate</th>
+            <th scope="col" data-translate>Observed false-positive rate</th>
+          </tr>
+        </thead>
+      </table>
+      <p data-translate>The miss rate is the share of forgeries that passed. The false-positive rate is the share of unaltered documents flagged for review.</p>
+    </section>
+
+    <section id="method" class="explain" aria-labelledby="method-title">
+      <h2 id="method-title" data-translate>How NRSW works</h2>
+      <ol class="method-steps">
+        <li><h3 data-translate>Register the layout</h3><p data-translate>Mark the field locations on a genuine layout reference. Align documents to that layout and measure how its fields vary across genuine documents.</p></li>
+        <li><h3 data-translate>Learn local evidence</h3><p data-translate>Mark one or two fields that may have been edited in each forged training document. NRSW compares them with the same fields on genuine documents to learn which changes are associated with forgery.</p></li>
+        <li><h3 data-translate>Score and calibrate</h3><p data-translate>The document classifier combines global features with ordered fields, their weighted summary and peak evidence. The detector takes the highest standardized score across the document and available field classifiers. Separate genuine documents set the threshold.</p></li>
+      </ol>
+    </section>
+
+    <section id="use" class="use" aria-labelledby="use-title">
+      <div><h2 id="use-title" data-translate>Try your own layout</h2><p data-translate>Train a detector and score new images on your computer. Open a prediction file from NRSW 0.5 or later to inspect its scores. The file stays in your browser.</p><p><a href="https://github.com/riverhor/nrsw/blob/main/docs/training.md" data-translate>Training guide</a></p></div>
+      <pre><code>python -m pip install ".[vision]"
+nrsw fit-images --help</code></pre>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>NRSW · Normal-Referenced Spectral Weighting</span><a href="#top" data-translate>Back to top ↑</a></footer>
+</body>
+</html>

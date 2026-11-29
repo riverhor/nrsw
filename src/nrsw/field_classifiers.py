@@ -1,10 +1,10 @@
-"""Field-specific document refit and optional MobileNet and native-pixel heads."""
+"""Train the document, signed-field and native-pixel branches for a registered layout."""
 from dataclasses import dataclass
 import hashlib
 
 import numpy as np
 
-from .kernel import AnalyticHead, JointModel, TrainBatch, fit_head, fit_joint
+from .kernel import AnalyticHead, TrainBatch, TrainingCoordinates, _DocumentBranch, _fit_document_branch, fit_head
 from .schema import PIXEL_DIMENSION
 
 
@@ -107,7 +107,7 @@ def _fit_fields(values, available, labels, candidates, *, pixel=False):
 
 @dataclass(frozen=True)
 class FieldClassifierModel:
-    document: JointModel
+    document: _DocumentBranch
     document_reference: TailReference | None
     signed_heads: tuple[FieldHead | None, ...]
     pixel_heads: tuple[FieldHead | None, ...]
@@ -137,15 +137,15 @@ class FieldClassifierModel:
         return scores
 
 
-def fit_field_classifiers(training: TrainBatch, original: JointModel, pixel_features, pixel_available,
+def fit_field_classifiers(training: TrainBatch, coordinates: TrainingCoordinates, pixel_features, pixel_available,
                           *, signed_available=None) -> FieldClassifierModel:
-    """Fit field heads and branch references using the original model's training rows."""
-    if not isinstance(training, TrainBatch) or not isinstance(original, JointModel):
-        raise TypeError("field classifiers require a TrainBatch and original JointModel")
+    """Use a common training coordinate frame for the document branch and eligible field heads."""
+    if not isinstance(training, TrainBatch) or not isinstance(coordinates, TrainingCoordinates):
+        raise TypeError("field classifiers require training data and its training coordinates")
     training.validate()
     batch = training.features
     pixels, pixel_mask, signed_mask = _measurements(batch, pixel_features, pixel_available, signed_available)
-    document, _ = fit_joint(training, original.historical_mean, original=original)
+    document = _fit_document_branch(training, coordinates)
     reference_rows = batch.subset(np.flatnonzero(np.asarray(training.roles) == "N"))
     document_reference = train_tail_reference(document.score(reference_rows))
 
@@ -159,6 +159,6 @@ def fit_field_classifiers(training: TrainBatch, original: JointModel, pixel_feat
     digest = hashlib.sha256(f"{METHOD}:{document.training_identity}".encode())
     for values in (signed_mask, batch.local_features[signed_mask], pixel_mask, pixels[pixel_mask]):
         digest.update(values.tobytes())
-    metadata = {**original.metadata, "method": METHOD, "original_training_identity": original.training_identity}
+    metadata = {"method": METHOD, **coordinates.metadata, "coordinate_training_identity": coordinates.training_identity}
     return FieldClassifierModel(document, document_reference, signed_heads, pixel_heads,
                                 digest.hexdigest(), metadata)

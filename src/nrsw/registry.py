@@ -9,7 +9,6 @@ from .api import Calibration, extractor_identity, load_model, predict
 from .encoders import sha256_file
 from .extraction import ImageEncoders, describe_rows
 from .field_classifiers import FieldClassifierModel
-from .kernel import JointModel
 from .registration import MAX_ENCODED, LayoutRegistrar
 from .vision import AlignedLayoutRegistrar, _geometry_contract, _registrar
 
@@ -23,7 +22,7 @@ class UnknownLayoutError(ValueError):
 @dataclass(frozen=True)
 class _Route:
     registrar: LayoutRegistrar | AlignedLayoutRegistrar
-    model: JointModel | FieldClassifierModel
+    model: FieldClassifierModel
     calibration: Calibration
 
 
@@ -94,6 +93,10 @@ class LayoutRegistry:
         return sorted({route.calibration.cut(cut.eta_fraction).eta for cut in route.calibration.cuts.values()
                        if cut.available})
 
+    def training_identity(self, layout_id):
+        """Identify the fitted detector used for this layout's scores and thresholds."""
+        return self._route(layout_id).model.training_identity
+
     def _route(self, layout_id):
         if not self.supports(layout_id):
             known = ", ".join(self.layout_ids)
@@ -118,8 +121,6 @@ class LayoutRegistry:
 
     def _describe(self, route, row, **options):
         extractor = self._extractor_for(route)
-        if isinstance(route.model, FieldClassifierModel):
-            options["field_classifiers"] = True
         return describe_rows([row], route.registrar, self._encoders, extractor, **options)
 
     def predict_image(self, layout_id, image_path, *, fpr="0.01", identifier=None, group=None):
@@ -145,7 +146,7 @@ class LayoutRegistry:
 
     def explain_upload(self, layout_id, image, *, image_format, fpr="0.01"):
         """Score an in-memory JPEG or PNG and explain its registered fields."""
-        from .demo import trace
+        from .reporting import trace
 
         if not isinstance(image, bytes) or image_format not in ("JPEG", "PNG"):
             raise ValueError("provide encoded JPEG or PNG bytes")

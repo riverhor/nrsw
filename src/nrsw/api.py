@@ -8,8 +8,8 @@ from typing import Iterable
 import numpy as np
 
 from .calibration import CalibrationResult, calibrate_scores, calibration_key, component_error_rates
-from .field_classifiers import FieldClassifierModel, fit_field_classifiers
-from .kernel import FeatureBatch, JointModel, Layout, TrainBatch, fit_joint
+from .field_classifiers import METHOD, FieldClassifierModel, fit_field_classifiers
+from .kernel import FeatureBatch, Layout, TrainBatch, _DocumentBranch, fit_training_coordinates
 from .schema import FeatureDataset, canonical_json
 from .state import export_primary as save_model, import_primary as load_model
 
@@ -61,11 +61,13 @@ def _folds(training: FeatureDataset) -> np.ndarray:
     return folds
 
 
-def fit(dataset: FeatureDataset, historical_mean=None, *, field_classifiers=False) -> JointModel | FieldClassifierModel:
-    """Fit on anchor, support and bank rows. The optional mean is ordered [SD, MobileNet]."""
+def fit(dataset: FeatureDataset, historical_mean=None, *, field_classifiers=True, frozen_offset=None) -> FieldClassifierModel:
+    """Fit the complete detector. An optional archived global offset uses [SD, MobileNet] order."""
+    if field_classifiers is not True:
+        raise ValueError("A document-only fit cannot supply the required NRSW field classifiers")
     training = _select(dataset, TRAIN_ROLES)
-    if field_classifiers and training.pixel_features is None:
-        raise ValueError("field classifiers need pixel measurements; run extract --field-classifiers")
+    if training.pixel_features is None:
+        raise ValueError("field classifiers need pixel measurements; run nrsw extract on the original images")
     features = feature_batch(training)
     roles = tuple(TRAIN_ROLES[role] for role in training.roles)
     candidates = tuple(tuple(np.flatnonzero(row).tolist()) for row in training.candidate_mask)
@@ -77,12 +79,11 @@ def fit(dataset: FeatureDataset, historical_mean=None, *, field_classifiers=Fals
         pair = np.concatenate((features.global_features[anchors], features.global_mobile[anchors]), axis=1)
         historical_mean = pair.astype(np.float64).mean(axis=0)
     train_batch = TrainBatch(features, roles, folds, candidates)
-    model, _ = fit_joint(train_batch, np.asarray(historical_mean, np.float64))
-    model.metadata["training_lineage"] = _lineage(training)
-    if field_classifiers:
-        return fit_field_classifiers(train_batch, model, training.pixel_features, training.pixel_available,
-                                     signed_available=training.field_available)
-    return model
+    coordinates = fit_training_coordinates(train_batch, np.asarray(historical_mean, np.float64), frozen_offset=frozen_offset)
+    coordinates.metadata["training_lineage"] = _lineage(training)
+    return fit_field_classifiers(train_batch, coordinates, training.pixel_features, training.pixel_available,
+                                 signed_available=training.field_available)
+
 
 
 @dataclass(frozen=True)
@@ -124,18 +125,23 @@ class Calibration:
         return cut
 
 
+def _require_complete_model(model):
+    if (type(model) is not FieldClassifierModel or type(model.document) is not _DocumentBranch
+            or not isinstance(model.metadata, dict) or model.metadata.get("method") != METHOD):
+        raise TypeError("expected NRSW fitted with field classifiers")
+
+
 def _score(model, dataset, batch):
-    if isinstance(model, FieldClassifierModel):
-        if dataset.pixel_features is None:
-            raise ValueError("field classifiers need pixel measurements; run extract --field-classifiers")
-        return model.score(batch, dataset.pixel_features, dataset.pixel_available,
-                           signed_available=dataset.field_available)
-    return model.score(batch)
+    if dataset.pixel_features is None:
+        raise ValueError("field classifiers need pixel measurements; run nrsw extract on the original images")
+    return model.score(batch, dataset.pixel_features, dataset.pixel_available,
+                       signed_available=dataset.field_available)
 
 
-def calibrate(model: JointModel | FieldClassifierModel, dataset: FeatureDataset, fprs=DEFAULT_FPRS,
+def calibrate(model: FieldClassifierModel, dataset: FeatureDataset, fprs=DEFAULT_FPRS,
               delta="0.05") -> Calibration:
     """Choose thresholds from independent genuine calibration documents."""
+    _require_complete_model(model)
     genuine = _select(dataset, ("calibration",))
     if len(set(genuine.groups)) != len(genuine):
         raise ValueError("calibration requires one genuine document per independent component")
@@ -147,7 +153,8 @@ def calibrate(model: JointModel | FieldClassifierModel, dataset: FeatureDataset,
     return Calibration(model.training_identity, _lineage(genuine), cuts)
 
 
-def score_rows(model: JointModel | FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration | None = None):
+def score_rows(model: FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration | None = None):
+    _require_complete_model(model)
     _require_disjoint(dataset, model.metadata["training_lineage"], "training/query")
     if calibration is not None:
         if model.training_identity != calibration.training_identity:
@@ -157,7 +164,7 @@ def score_rows(model: JointModel | FieldClassifierModel, dataset: FeatureDataset
     return batch, _score(model, dataset, batch)
 
 
-def predict(model: JointModel | FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration | None = None,
+def predict(model: FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration | None = None,
             fpr="0.01") -> dict:
     """Score inference and evaluation rows. Scores above the cut are flagged."""
     query = _select(dataset, ("inference", "evaluation"))
@@ -169,7 +176,7 @@ def predict(model: JointModel | FieldClassifierModel, dataset: FeatureDataset, c
     return {"layout": model.layout.layout_id, "threshold": None if cut is None else cut.to_dict(), "rows": rows}
 
 
-def evaluate(model: JointModel | FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration, fpr="0.01") -> dict:
+def evaluate(model: FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration, fpr="0.01") -> dict:
     """Report group-balanced FNR and FPR at the genuine-calibrated cut."""
     test = _select(dataset, ("evaluation",))
     if set(test.labels) != {0, 1}:

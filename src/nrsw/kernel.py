@@ -1,4 +1,4 @@
-"""Joint detector for a registered document layout."""
+"""Training coordinates and the field-residual document branch for a registered layout."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -14,7 +14,6 @@ from .core import (
 from .smallgram import fit_small_gram
 from .spectral_checks import eigen_checks
 
-METHOD = "JOINT_ALIGNED_TARGET_LAYOUT_V1"
 FIELD_DOCUMENT_METHOD = "JOINT_FIELD_RESIDUAL_TARGET_LAYOUT_V1"
 
 
@@ -264,7 +263,7 @@ class Teacher:
 
 
 @dataclass(frozen=True)
-class JointModel:
+class _DocumentBranch:
     layout: Layout
     delta: np.ndarray
     offset: np.ndarray
@@ -275,6 +274,14 @@ class JointModel:
     head: AnalyticHead
     training_identity: str
     metadata: dict
+
+    def __post_init__(self):
+        if (not isinstance(self.metadata, dict) or self.metadata.get("method") != FIELD_DOCUMENT_METHOD
+                or not isinstance(self.teachers, tuple) or len(self.teachers) != 3
+                or any(not isinstance(t, Teacher) or not isinstance(t.evidence, EvidenceModel)
+                       or not isinstance(t.evidence.stats, dict) or t.evidence.stats.get("residual_mode") != "field_only"
+                       for t in self.teachers)):
+            raise ValueError("A document branch requires the fitted field-residual teachers")
 
     def transform(self, batch):
         if batch.layout != self.layout:
@@ -299,98 +306,122 @@ def _training_identity(training, historical_mean, offset, offset_source):
     return digest.hexdigest()
 
 
-def fit_joint(training: TrainBatch, historical_mean: np.ndarray, *, frozen_offset=None,
-              original: JointModel | None = None):
-    """Fit two complementary field estimators, a serving estimator and a classifier.
+@dataclass(frozen=True)
+class TrainingCoordinates:
+    """Alignment, imputation and strength scale shared by the complete detector."""
+    layout: Layout
+    delta: np.ndarray
+    offset: np.ndarray
+    historical_mean: np.ndarray
+    strength_unit: float
+    local_mean: np.ndarray
+    training_identity: str
+    metadata: dict
 
-    Returns (model, OOF_training_features). model.transform serves NEW rows with
-    the full teacher; its output for seed training rows is not their OOF frame.
-    Every genuine anchor needs complete fields. Forged support and bank rows
-    with missing fields still contribute to the classifier through global features.
-    An original fit from the same training inputs supplies the common coordinate
-    parameters for refitting the document branch with field-only residuals.
-    """
+
+def _training_rows(training):
     if not isinstance(training, TrainBatch):
         raise TypeError("training must be a TrainBatch")
     training.validate()
-    batch, roles, labels = training.features, np.asarray(training.roles), training.labels
+    batch = training.features
+    roles = np.asarray(training.roles)
+    if not batch.local_valid[roles == "N"].all():
+        raise ValueError("every fixed N reference must have complete fields; context unavailable, no subset offset")
+    normal = np.flatnonzero((roles == "N") & batch.local_valid)
+    forged = np.flatnonzero((roles == "F") & batch.local_valid)
+    bank = np.flatnonzero((roles == "BANK") & batch.local_valid)
+    if len(normal) < 2 or len(forged) < 1 or len(bank) < 2:
+        raise ValueError("full teacher needs >=2 complete N, >=1 complete F, >=2 complete BANK")
+    return normal, forged, bank
+
+
+def _evidence_folds(training, normal, forged, *, field_only):
+    batch = training.features
+    for held in (0, 1, None):
+        n = normal if held is None else normal[training.folds[normal] != held]
+        f = forged if held is None else forged[training.folds[forged] != held]
+        if len(n) < 2 or len(f) < 1:
+            raise ValueError("fixed complement lacks >=2 complete N and >=1 complete F; no redraw")
+        evidence = fit_evidence(batch.local_features[n], batch.local_features[f],
+                                tuple(training.candidates[i] for i in f), field_only=field_only)
+        served = np.flatnonzero(np.asarray(training.roles) == "BANK") if held is None else np.flatnonzero(training.folds == held)
+        yield held, np.sort(np.r_[n, f]), served, evidence
+
+
+def _metadata(training, normal, forged, bank, offset_source, unit_source):
+    batch = training.features
+    s = batch.layout
+    genuine = np.flatnonzero((training.labels == 0) & batch.local_valid)
+    return dict(dimensions=dict(m=s.m, dg=s.dg, d=s.d, joint=s.width),
+                role_counts={r: training.roles.count(r) for r in ("N", "F", "BANK")},
+                complete_counts=dict(N=len(normal), F=len(forged), BANK=len(bank)),
+                alignment_ids=tuple(batch.ids[i] for i in normal),
+                imputation_ids=tuple(batch.ids[i] for i in genuine),
+                folds=tuple(training.folds.tolist()), historical_core_weights_used=False,
+                strength_unit_source=unit_source, calibration_or_test_input=False,
+                offset_source=offset_source)
+
+
+def fit_training_coordinates(training: TrainBatch, historical_mean: np.ndarray, *, frozen_offset=None) -> TrainingCoordinates:
+    """Use complementary-fold leading-mode weights to set the training strength unit."""
+    ni, fi, bi = _training_rows(training)
+    batch, labels = training.features, training.labels
     s = batch.layout
     reference = np.asarray(historical_mean)
     if reference.dtype != np.float64 or reference.shape != (s.dg + s.d,) or not np.isfinite(reference).all():
         raise ValueError("The genuine reference mean must be a 64-bit vector of the expected length")
-    if not batch.local_valid[roles == "N"].all():
-        raise ValueError("every fixed N reference must have complete fields; context unavailable, no subset offset")
-    ni = np.flatnonzero((roles == "N") & batch.local_valid)
-    fi = np.flatnonzero((roles == "F") & batch.local_valid)
-    bi = np.flatnonzero((roles == "BANK") & batch.local_valid)
-    if len(ni) < 2 or len(fi) < 1 or len(bi) < 2:
-        raise ValueError("full teacher needs >=2 complete N, >=1 complete F, >=2 complete BANK")
-    field_only = original is not None
-    if field_only:
-        if (not isinstance(original, JointModel) or original.layout != s or frozen_offset is not None
-                or not np.array_equal(reference, original.historical_mean)
-                or original.metadata.get("method") != METHOD):
-            raise ValueError("field-only refit requires a matching original joint model")
-        delta, offset = original.delta.copy(), original.offset.copy()
-        offset_source = original.metadata["offset_source"]
-    else:
-        delta = (batch.local_features[ni].astype(np.float64).mean(0)
-                 - batch.global_mobile[ni].astype(np.float64).mean(0)[None])
-        offset = np.concatenate((batch.global_features[ni], batch.global_mobile[ni]), 1).astype(np.float64).mean(0) - reference
-        offset_source = "target_N_minus_historical_mean"
-        if frozen_offset is not None:
-            supplied = np.asarray(frozen_offset)
-            if supplied.dtype != np.float64 or supplied.shape != offset.shape or not np.isfinite(supplied).all():
-                raise ValueError("Explicit finite FP64 archived coordinate offset required")
-            offset = supplied.copy()
-            offset_source = "archived_exact_R29"
-    identity = _training_identity(training, reference, offset, offset_source)
-    if field_only:
-        if identity != original.training_identity:
-            raise ValueError("field-only refit must use the same training rows, features, folds and tags as the original")
-        identity = hashlib.sha256(f"{FIELD_DOCUMENT_METHOD}:{identity}".encode()).hexdigest()
-    alpha = np.zeros((len(batch), s.m), np.float32)
-    leading = alpha.copy()
+    delta = (batch.local_features[ni].astype(np.float64).mean(0)
+             - batch.global_mobile[ni].astype(np.float64).mean(0)[None])
+    offset = np.concatenate((batch.global_features[ni], batch.global_mobile[ni]), 1).astype(np.float64).mean(0) - reference
+    source = "target_N_minus_historical_mean"
+    if frozen_offset is not None:
+        supplied = np.asarray(frozen_offset)
+        if supplied.dtype != np.float64 or supplied.shape != offset.shape or not np.isfinite(supplied).all():
+            raise ValueError("Explicit finite FP64 archived coordinate offset required")
+        offset = supplied.copy()
+        source = "supplied_global_offset"
+    leading = np.zeros((len(batch), s.m), np.float32)
+    for _, _, served, evidence in _evidence_folds(training, ni, fi, field_only=False):
+        valid = served[batch.local_valid[served]]
+        leading[valid] = evidence.evaluate(batch.local_features[valid], leading=True)["alpha"]
+    lead_pool = pool_aligned(batch, leading, delta, offset)
+    _, lead_rms = genuine_normalization(lead_pool[labels == 0])
+    unit = lead_rms / math.sqrt(s.dg+s.d)
+    _, fields = aligned_parts(batch, delta, offset)
+    available = (labels == 0) & batch.local_valid
+    if available.sum() < 2:
+        raise ValueError("at least two complete genuine classifier rows for imputation")
+    mean = fields[available].reshape(int(available.sum()), s.m*s.d).astype(np.float64).mean(0)
+    identity = _training_identity(training, reference, offset, source)
+    metadata = _metadata(training, ni, fi, bi, source, "OOF_seed/full_BANK_R1_genuine_RMS/sqrt(dg+d)")
+    return TrainingCoordinates(s, delta, offset, reference.copy(), unit, mean, identity, metadata)
+
+
+def _fit_document_branch(training: TrainBatch, coordinates: TrainingCoordinates) -> _DocumentBranch:
+    """Fit the field-residual document branch in the supplied training coordinates."""
+    ni, fi, bi = _training_rows(training)
+    batch = training.features
+    if not isinstance(coordinates, TrainingCoordinates) or coordinates.layout != batch.layout:
+        raise ValueError("the document branch requires the training coordinates for its registered layout")
+    delta, offset = coordinates.delta.copy(), coordinates.offset.copy()
+    reference = coordinates.historical_mean
+    source = coordinates.metadata["offset_source"]
+    base_id = _training_identity(training, reference, offset, source)
+    if base_id != coordinates.training_identity:
+        raise ValueError("the document branch and coordinates must use the same rows, features, folds and tags")
+    identity = hashlib.sha256(f"{FIELD_DOCUMENT_METHOD}:{base_id}".encode()).hexdigest()
+    alpha = np.zeros((len(batch), batch.layout.m), np.float32)
     strength = np.zeros(len(batch), np.float64)
     teachers = []
-    for held in (0, 1, None):
-        normal = ni if held is None else ni[training.folds[ni] != held]
-        forged = fi if held is None else fi[training.folds[fi] != held]
-        if len(normal) < 2 or len(forged) < 1:
-            raise ValueError("fixed complement lacks >=2 complete N and >=1 complete F; no redraw")
-        evidence = fit_evidence(batch.local_features[normal], batch.local_features[forged],
-                                tuple(training.candidates[i] for i in forged), field_only=field_only)
+    for held, fit_positions, served, evidence in _evidence_folds(training, ni, fi, field_only=True):
         norm = fit_strength_reference(evidence, batch.local_features[bi])
-        fit_positions = np.flatnonzero(np.isin(np.arange(len(batch)), np.r_[normal, forged]))
         teacher = Teacher(evidence, norm, tuple(batch.ids[i] for i in fit_positions),
                           tuple(batch.ids[i] for i in bi), held)
         teachers.append(teacher)
-        serving = np.flatnonzero(roles == "BANK") if held is None else np.flatnonzero(training.folds == held)
-        alpha[serving], leading[serving], strength[serving] = teacher.project(batch.subset(serving))
-    genuine_available = (labels == 0) & batch.local_valid
-    if field_only:
-        unit, mean = original.strength_unit, original.local_mean.copy()
-    else:
-        lead_pool = pool_aligned(batch, leading, delta, offset)
-        _, lead_rms = genuine_normalization(lead_pool[labels == 0])
-        unit = lead_rms / math.sqrt(s.dg + s.d)
-        _, fields = aligned_parts(batch, delta, offset)
-        if genuine_available.sum() < 2:
-            raise ValueError("at least two complete genuine classifier rows for imputation")
-        mean = fields[genuine_available].reshape(int(genuine_available.sum()), s.m * s.d).astype(np.float64).mean(0)
+        alpha[served], _, strength[served] = teacher.project(batch.subset(served))
+    unit, mean = coordinates.strength_unit, coordinates.local_mean.copy()
     frame = assemble_joint(batch, delta, offset, alpha, strength, unit, mean)
-    head = fit_head(frame, labels)
-    metadata = dict(method=FIELD_DOCUMENT_METHOD if field_only else METHOD,
-                    dimensions=dict(m=s.m, dg=s.dg, d=s.d, joint=s.width),
-                    role_counts={r: training.roles.count(r) for r in ("N", "F", "BANK")},
-                    complete_counts=dict(N=len(ni), F=len(fi), BANK=len(bi)),
-                    alignment_ids=tuple(batch.ids[i] for i in ni),
-                    imputation_ids=tuple(batch.ids[i] for i in np.flatnonzero(genuine_available)),
-                    folds=tuple(training.folds.tolist()), historical_core_weights_used=False,
-                    strength_unit_source=("original_joint_model" if field_only
-                                          else "OOF_seed/full_BANK_R1_genuine_RMS/sqrt(dg+d)"),
-                    calibration_or_test_input=False,
-                    offset_source=offset_source)
-    model = JointModel(s, delta, offset, reference.copy(), tuple(teachers), unit, mean,
-                       head, identity, metadata)
-    return model, frame
+    head = fit_head(frame, training.labels)
+    metadata = {"method": FIELD_DOCUMENT_METHOD, **_metadata(training, ni, fi, bi, source, "shared_training_coordinates")}
+    return _DocumentBranch(batch.layout, delta, offset, reference.copy(), tuple(teachers),
+                           unit, mean, head, identity, metadata)

@@ -1,38 +1,22 @@
-name: Demo on GitHub Pages
-
+name: Publish the gallery
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: pages
   cancel-in-progress: false
-
 jobs:
-  build:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
       - uses: actions/configure-pages@v5
-      - run: python -m pip install .
-      - env:
-          NRSW_UPLOAD_API: ${{ vars.NRSW_UPLOAD_API }}
-        run: |
-          if [ -n "$NRSW_UPLOAD_API" ]; then
-            nrsw export-demo --output site --upload-api "$NRSW_UPLOAD_API"
-          else
-            nrsw export-demo --output site
-          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
-  deploy:
-    needs: build
+  publish:
+    needs: site
     runs-on: ubuntu-latest
     permissions:
       pages: write

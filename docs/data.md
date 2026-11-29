@@ -72,14 +72,14 @@ To use precomputed features, construct `nrsw.FeatureDataset` and call `nrsw.save
 | `roles`, `groups`, `ids` | `[N]`, Unicode strings | Role, source group, and image ID |
 | `candidate_mask` | `[N, m]`, `bool` | Candidate fields on forged support rows |
 | `inner_folds` | `[N]`, integer, optional | `0` or `1` on anchor and support rows, `-1` elsewhere |
-| `field_available` | `[N, m]`, `bool`, optional | Fields with crops usable by MobileNet |
-| `pixel_features`, `pixel_available` | `[N, m, 7]`, `float64` and `[N, m]`, `bool`, optional | Grayscale measurements at original image resolution and their availability |
+| `field_available` | `[N, m]`, `bool`, optional | Fields with crops usable by MobileNet; when omitted, all fields use the document-level availability flag |
+| `pixel_features`, `pixel_available` | `[N, m, 7]`, `float64` and `[N, m]`, `bool` | Grayscale measurements at original image resolution and their availability |
 
 The `metadata` dictionary passed to `FeatureDataset` requires `layout_id`, `field_order`, and an `extractor` object that identifies how features were computed. Use matching metadata for all files scored by one model. The supplied extractor records checksums for the encoder weights and the image alignment settings.
 
 Whole-image features and all complete field features must be finite. Use one training document per group. Every anchor and at least two bank documents need all fields. Each training fold needs at least two anchors and one support document with all fields. Set `inner_folds` to assign the folds yourself. When omitted, the package derives a fixed split from the training group IDs.
 
-`nrsw extract --field-classifiers` also measures the pixel rectangle enclosing each registered field at the original resolution. A field needs a crop at least 48 pixels wide and high. An all-zero pixel feature is valid for training and skipped when scoring that field. The document classifier uses its joint field features only when all fields are available.
+`nrsw extract` also measures the pixel rectangle enclosing each registered field at the original resolution. A field needs a crop at least 48 pixels wide and high. An all-zero pixel feature is valid for training and skipped when scoring that field. The document classifier uses its joint field features only when all fields are available.
 
 ## Model and calibration outputs
 

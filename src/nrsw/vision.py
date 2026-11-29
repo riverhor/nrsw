@@ -112,7 +112,7 @@ def extract_images(layout_path, output_path, *, manifest_path=None, image_path=N
 def _run_extract(args):
     result = extract_images(
         args.layout, args.output, manifest_path=args.manifest, image_path=args.image,
-        field_classifiers=args.field_classifiers, **encoder_options(args),
+        **encoder_options(args),
     )
     return {key: value for key, value in result.items() if key != "extractor"}
 
@@ -134,12 +134,13 @@ def add_encoder_options(parser):
 
 
 def add_vision_commands(subparsers):
+    from argparse import SUPPRESS
     parser = subparsers.add_parser("extract", help="Extract features from images of one layout")
     input_group = parser.add_mutually_exclusive_group(required=True)
     input_group.add_argument("--manifest", type=Path, help="JSONL, JSON or CSV image manifest")
     input_group.add_argument("--image", type=Path, help="One unlabelled image")
     parser.add_argument("--layout", required=True, type=Path, help="Layout JSON file")
     parser.add_argument("--output", required=True, type=Path, help="Output feature file (.npz)")
-    parser.add_argument("--field-classifiers", action="store_true", help="Extract pixel features for the optional field classifiers")
+    parser.add_argument("--field-classifiers", action="store_true", help=SUPPRESS)
     add_encoder_options(parser)
     parser.set_defaults(handler=_run_extract)

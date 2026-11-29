@@ -165,7 +165,7 @@ class ImageEncoders:
 
 
 def describe_rows(rows, registrar, encoders, extractor, *, provenance=None, progress=None,
-                  field_classifiers=False, require_alignment=False, image_format=None):
+                  field_classifiers=True, require_alignment=False, image_format=None):
     """Measure already validated rows using the chosen geometry and encoder pair."""
     from .schema import FeatureDataset
 
@@ -254,7 +254,7 @@ def describe_rows(rows, registrar, encoders, extractor, *, provenance=None, prog
 def extract_manifest(manifest_path, layout_path, output_path, *, device="auto", batch_size=1,
                      mobile_batch_size=32, sd_snapshot=None, mobile_weights=None,
                      precision="auto", allow_download=False, progress=None,
-                     registrar_factory=LayoutRegistrar, geometry_contract=None, field_classifiers=False):
+                     registrar_factory=LayoutRegistrar, geometry_contract=None, field_classifiers=True):
     """Extract one registered layout to a validated nrsw.features.v1 NPZ.
 
     `progress`, when provided, is called with completed and total image counts.

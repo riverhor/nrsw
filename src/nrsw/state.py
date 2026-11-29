@@ -11,9 +11,11 @@ from .field_classifiers import METHOD, PIXEL_DIMENSION, FieldClassifierModel, Fi
 
 SCHEMA = 'nrsw.joint-model.v1'
 FIELD_SCHEMA = 'nrsw.field-classifier-model.v1'
-RECORDS = {c.__name__: c for c in (kernel.Layout, kernel.Teacher, kernel.JointModel,
+RECORDS = {c.__name__: c for c in (kernel.Layout, kernel.Teacher,
                                   kernel.EvidenceModel, kernel.StrengthReference,
                                   kernel.AnalyticHead, FieldClassifierModel, FieldHead, TailReference)}
+# Keep the nested wire tag used by complete field-classifier checkpoints.
+RECORDS['JointModel'] = kernel._DocumentBranch
 
 
 def digest(path):
@@ -33,6 +35,15 @@ def _validate(model, *, field_only=False):
                 or any(c not in '0123456789abcdef' for c in model.training_identity)
                 or type(model.metadata) is not dict or model.metadata.get('method') != METHOD):
             raise ValueError('Invalid field-classifier training identity or metadata')
+        identities = [model.metadata[key] for key in ('coordinate_training_identity', 'original_training_identity')
+                      if key in model.metadata]
+        if (not identities or not all(isinstance(v, str) and len(v) == 64 and
+                                      all(c in '0123456789abcdef' for c in v) for v in identities)
+                or len(set(identities)) != 1):
+            raise ValueError('Invalid training coordinate identity')
+        document_id = hashlib.sha256(f'{kernel.FIELD_DOCUMENT_METHOD}:{identities[0]}'.encode()).hexdigest()
+        if document_id != model.document.training_identity:
+            raise ValueError('The document branch and field classifiers use different training coordinates')
 
         def check_reference(reference):
             if (type(reference) is not TailReference or not np.isfinite([reference.upper, reference.spread]).all()
@@ -56,8 +67,10 @@ def _validate(model, *, field_only=False):
                     raise ValueError('Invalid field classifier coefficients')
                 check_reference(branch.reference)
         return
-    if type(model) is not kernel.JointModel:
-        raise TypeError('Expected the explicit current JointModel type')
+    if not field_only or type(model) is not kernel._DocumentBranch:
+        raise TypeError('Expected a complete NRSW field-classifier model')
+    if type(model.metadata) is not dict or model.metadata.get('method') != kernel.FIELD_DOCUMENT_METHOD:
+        raise ValueError('Invalid field-residual document branch')
     if type(model.layout) is not kernel.Layout or type(model.head) is not kernel.AnalyticHead:
         raise TypeError('Explicit layout and classifier records required')
     model.layout.validate()
@@ -144,6 +157,8 @@ def _validate(model, *, field_only=False):
 
 def export_primary(model, directory):
     """Write a new directory; returns its create-only completion record."""
+    if type(model) is not FieldClassifierModel:
+        raise TypeError("save_model requires the fitted NRSW field classifiers")
     _validate(model)
     arrays = {}
 
@@ -157,7 +172,7 @@ def export_primary(model, directory):
         if isinstance(value, np.generic):
             return encode(value.item())
         if is_dataclass(value):
-            name = type(value).__name__
+            name = 'JointModel' if type(value) is kernel._DocumentBranch else type(value).__name__
             if RECORDS.get(name) is not type(value):
                 raise TypeError('Unregistered state type')
             return {'kind': 'record', 'name': name,
@@ -180,7 +195,7 @@ def export_primary(model, directory):
     out.mkdir(parents=True, exist_ok=False)
     np.savez(out / 'arrays.npz', **arrays)
     _write(out / 'state.json', state)
-    receipt = {'schema': FIELD_SCHEMA if type(model) is FieldClassifierModel else SCHEMA,
+    receipt = {'schema': FIELD_SCHEMA,
                'training_identity': model.training_identity,
                'arrays': {k: {'shape': list(v.shape), 'dtype': v.dtype.str,
                               'raw_sha256': hashlib.sha256(v.tobytes()).hexdigest()}
@@ -194,7 +209,9 @@ def import_primary(directory):
     """Read only completed, numeric state; never enables pickle."""
     folder = Path(directory)
     receipt = json.loads((folder / 'COMPLETION.json').read_text(encoding='utf-8'))
-    if receipt.get('schema') not in (SCHEMA, FIELD_SCHEMA):
+    if receipt.get('schema') == SCHEMA:
+        raise ValueError("document-only checkpoint; fit NRSW on the training images and recalibrate")
+    if receipt.get('schema') != FIELD_SCHEMA:
         raise ValueError('Unsupported model format')
     if set(receipt.get('files', {})) != {'state.json', 'arrays.npz'}:
         raise ValueError('Incomplete state inventory')
@@ -223,7 +240,9 @@ def import_primary(directory):
             used.add(name)
             return arrays[name]
         if kind == 'record':
-            cls = RECORDS[value['name']]
+            cls = RECORDS.get(value['name'])
+            if cls is None:
+                raise ValueError('Unknown fitted record type')
             if set(value['fields']) != {f.name for f in fields(cls)}:
                 raise ValueError('Dataclass field schema mismatch')
             return cls(**{k: decode(v) for k, v in value['fields'].items()})
@@ -245,8 +264,7 @@ def import_primary(directory):
         raise ValueError('Unknown state encoding')
 
     model = decode(json.loads((folder/'state.json').read_text(encoding='utf-8')))
-    expected = FieldClassifierModel if receipt['schema'] == FIELD_SCHEMA else kernel.JointModel
-    if type(model) is not expected:
+    if type(model) is not FieldClassifierModel:
         raise ValueError('Model record does not match the saved format')
     if used != set(arrays) or model.training_identity != receipt['training_identity']:
         raise ValueError('Unbound array or training identity')

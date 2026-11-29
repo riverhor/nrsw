@@ -16,10 +16,11 @@ from starlette.responses import JSONResponse
 
 from nrsw.extraction import ImageAlignmentError, InvalidImageError
 from nrsw.registry import LayoutRegistry
-from nrsw.server import IMAGE_FORMATS, MAX_UPLOAD_BYTES
 
 
-LAYOUT_ID = "IDSpace_SVK_R29"
+LAYOUT_ID = "idspace-svk"
+IMAGE_FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG"}
+MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 MAX_BASE64_BYTES = 4 * ((MAX_UPLOAD_BYTES + 2) // 3)
 MAX_REQUEST_BYTES = MAX_BASE64_BYTES + 1024
 QUEUE_PREFIX = "/gradio_api/call/"
@@ -75,7 +76,8 @@ def build_demo(registry):
 
     def status() -> dict:
         """Return the layout, upload formats and false-positive rate targets."""
-        return {"layout": LAYOUT_ID, "max_bytes": MAX_UPLOAD_BYTES,
+        return {"layout": LAYOUT_ID, "training_identity": registry.training_identity(LAYOUT_ID),
+                "max_bytes": MAX_UPLOAD_BYTES,
                 "supported_types": list(IMAGE_FORMATS), "fprs": fprs}
 
     @spaces.GPU(duration=30)

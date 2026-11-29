@@ -8,7 +8,7 @@ import numpy as np
 
 from . import __version__
 from .api import DEFAULT_FPRS, Calibration, calibrate, evaluate, fit, load_model, predict, save_model
-from .demo import export_demo, run_demo, trace, write_json
+from .reporting import trace, write_json
 from .preparation import prepare_manifest
 from .schema import load_feature_dataset
 
@@ -24,7 +24,7 @@ def _prepare(args):
 
 def _train(args):
     historical = _load_mean(args.historical_mean)
-    model = fit(load_feature_dataset(args.features), historical, field_classifiers=args.field_classifiers)
+    model = fit(load_feature_dataset(args.features), historical)
     save_model(model, args.model)
     return {"model": str(args.model), "layout": model.layout.layout_id,
             "training_documents": model.metadata["role_counts"], "classifier_width": model.layout.width}
@@ -52,16 +52,16 @@ def _fit_images(args):
         run = Path(temporary) / "run"
         packet = run / "features.npz"
         extract_images(args.layout, packet, manifest_path=args.manifest,
-                       field_classifiers=args.field_classifiers, **encoder_options(args))
+                       **encoder_options(args))
         data = load_feature_dataset(packet)
         test_labels = data.labels[data.roles == "evaluation"]
         if test_labels.size and set(test_labels) != {0, 1}:
             raise ValueError("evaluation needs labeled genuine and forged documents")
-        model = fit(data, historical, field_classifiers=args.field_classifiers)
+        model = fit(data, historical)
         save_model(model, run / "model")
         cuts = calibrate(model, data, args.fpr, args.delta)
         write_json(run / "cuts.json", cuts.to_dict())
-        summary = {"layout": model.layout.layout_id, "detector": "field classifiers" if args.field_classifiers else "NRSW",
+        summary = {"layout": model.layout.layout_id, "detector": "NRSW",
                    "training_documents": model.metadata["role_counts"], "cuts": cuts.to_dict()["cuts"]}
         if test_labels.size:
             metrics = {fpr: evaluate(model, data, cuts, fpr) for fpr, cut in cuts.cuts.items() if cut.available}
@@ -96,20 +96,6 @@ def _evaluate(args):
     return _output(result, args.output)
 
 
-def _reproduce(args):
-    from .reproduce import main as reproduce_main
-
-    command = [str(args.archive)]
-    if args.svk_scores is not None:
-        command += ["--svk-scores", str(args.svk_scores)]
-    if args.extract_r5 is not None:
-        command += ["--extract-r5", str(args.extract_r5)]
-    if args.json:
-        command.append("--json")
-    if reproduce_main(command):
-        raise SystemExit(2)
-
-
 def _route(args):
     from .registry import LayoutRegistry
     from .vision import encoder_options
@@ -123,7 +109,6 @@ def _route(args):
 def _predict_image(args):
     from tempfile import TemporaryDirectory
 
-    from .field_classifiers import FieldClassifierModel
     from .vision import encoder_options, extract_images
 
     model = load_model(args.model)
@@ -134,7 +119,7 @@ def _predict_image(args):
     with TemporaryDirectory(prefix="nrsw-predict-") as temporary:
         packet = Path(temporary) / "query.npz"
         extract_images(args.layout, packet, image_path=args.image,
-                       field_classifiers=isinstance(model, FieldClassifierModel), **encoder_options(args))
+                       **encoder_options(args))
         result = predict(model, load_feature_dataset(packet), cuts, args.fpr)
     return _output(result, args.output)
 
@@ -146,49 +131,12 @@ def _output(result, path):
     return {"output": str(path)}
 
 
-def _serve(args):
-    from .server import serve
-    from .demo import example_run
-    from .registry import LayoutRegistry
-    from .vision import encoder_options
-
-    if args.registry is None and (args.layout_id is not None or args.allow_origin is not None):
-        raise ValueError("pass --registry to enable image uploads")
-
-    paths = (args.model, args.features, args.calibration)
-    if any(paths):
-        if not all(paths):
-            raise ValueError("pass --model, --features and --calibration together")
-        data = trace(load_model(args.model), load_feature_dataset(args.features), read_calibration(args.calibration))
-    else:
-        _, _, test, model, cuts = example_run()
-        data = trace(model, test, cuts, specimen=True)
-    if args.registry is None:
-        serve(data, args.port)
-        return
-    with LayoutRegistry.from_file(args.registry, **encoder_options(args)) as registry:
-        layout_id = args.layout_id
-        if layout_id is None:
-            if len(registry.layout_ids) != 1:
-                raise ValueError("choose one upload layout with --layout-id")
-            layout_id = registry.layout_ids[0]
-        serve(data, args.port, registry=registry, layout_id=layout_id, allowed_origin=args.allow_origin)
-
-
 def build_parser():
     from .vision import add_encoder_options, add_vision_commands
 
     parser = argparse.ArgumentParser(description="Train and use NRSW document forgery detectors.")
     parser.add_argument("--version", action="version", version=f"nrsw {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
-
-    reproduce = commands.add_parser("reproduce", help="recompute the paper's results from saved scores")
-    reproduce.add_argument("archive", type=Path, help="NRSW_IPM_data.zip or the preserved original study ZIP")
-    reproduce.add_argument("--svk-scores", type=Path, help="optional IDSpace score ZIP")
-    reproduce.add_argument("--extract-image-runtime", "--extract-r5", dest="extract_r5", type=Path,
-                           help="copy the matching image reproduction tools to a new ZIP")
-    reproduce.add_argument("--json", action="store_true", help="write the verification report as JSON")
-    reproduce.set_defaults(handler=_reproduce)
 
     prepare = commands.add_parser("prepare", help="split images by source-document group")
     prepare.add_argument("--input", type=Path, required=True)
@@ -203,7 +151,7 @@ def build_parser():
     fit_images.add_argument("--layout", type=Path, required=True, help="JSON file with field locations")
     fit_images.add_argument("--output", type=Path, required=True, help="new folder for features, model, thresholds, and any evaluation results")
     fit_images.add_argument("--historical-mean", type=Path, help="mean whole-image features from genuine documents (.npy)")
-    fit_images.add_argument("--field-classifiers", action="store_true", help="fit the optional NRSW field-classifier extension")
+    fit_images.add_argument("--field-classifiers", action="store_true", help=argparse.SUPPRESS)
     fit_images.add_argument("--fpr", nargs="+", default=DEFAULT_FPRS, help="one or more target false-positive rates")
     fit_images.add_argument("--delta", default="0.05", help="allowed probability of exceeding the target false-positive rate")
     add_encoder_options(fit_images)
@@ -239,7 +187,7 @@ def build_parser():
 
     train = model_command("train", "fit a detector for one registered layout", _train)
     train.add_argument("--historical-mean", type=Path, help="mean whole-image features from genuine documents (.npy)")
-    train.add_argument("--field-classifiers", action="store_true", help="Fit the optional NRSW field-classifier extension")
+    train.add_argument("--field-classifiers", action="store_true", help=argparse.SUPPRESS)
 
     calibration = model_command("calibrate", "set thresholds using genuine calibration documents", _calibrate)
     calibration.add_argument("--output", type=Path, required=True, help="calibration file (.json)")
@@ -255,25 +203,6 @@ def build_parser():
         if name == "predict":
             command.add_argument("--trace", type=Path, help="export scores and field weights for the demo page")
 
-    demo = commands.add_parser("demo", help="train and test on simulated features")
-    demo.add_argument("--output", type=Path, required=True)
-    demo.set_defaults(handler=lambda args: run_demo(args.output))
-
-    export = commands.add_parser("export-demo", help="build a static demo for a web host")
-    export.add_argument("--output", type=Path, required=True)
-    export.add_argument("--upload-api", help="HTTPS base URL of a deployed inference service")
-    export.set_defaults(handler=lambda args: export_demo(args.output, upload_api=args.upload_api))
-
-    server = commands.add_parser("serve", help="open the demo on your machine")
-    server.add_argument("--port", type=int, default=8000)
-    server.add_argument("--model", type=Path)
-    server.add_argument("--features", type=Path)
-    server.add_argument("--calibration", type=Path)
-    server.add_argument("--registry", type=Path, help="layout registry that enables live image uploads")
-    server.add_argument("--layout-id", help="one registered layout to offer for image uploads")
-    server.add_argument("--allow-origin", help="HTTPS origin of a separate website that uses the upload API")
-    add_encoder_options(server)
-    server.set_defaults(handler=_serve)
     return parser
 
 
