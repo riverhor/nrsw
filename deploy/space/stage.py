@@ -13,6 +13,7 @@ DETECTOR_FILES = (
     "layouts.json",
     "layout.json",
     "cuts.json",
+    "cuts_maximum.json",
     "model/state.json",
     "model/arrays.npz",
     "model/COMPLETION.json",
@@ -40,6 +41,11 @@ def stage(detector, output):
     cuts = json.loads((detector / "cuts.json").read_bytes())
     if model.get("schema") != "nrsw.field-classifier-model.v2" or cuts.get("training_identity") != model.get("training_identity"):
         raise ValueError("The Space needs a fitted field-classifier detector and its own calibration")
+    maximum = json.loads((detector / "cuts_maximum.json").read_bytes())
+    maximum_identity = hashlib.sha256(f"{model['training_identity']}:maximum".encode()).hexdigest()
+    if (maximum.get("training_identity") != maximum_identity or maximum.get("lineage") != cuts.get("lineage")
+            or maximum["cuts"].keys() != cuts["cuts"].keys()):
+        raise ValueError("The maximum rule needs a separate calibration on the same genuine documents")
     sources["detector/FILES.json"] = manifest
     for name in DETECTOR_FILES:
         source = (detector / name).resolve(strict=True)

@@ -4,6 +4,7 @@ const byId = (id) => document.getElementById(id);
 const sourceSelect = byId("source-select");
 const documentSelect = byId("example-select");
 const thresholdSelect = byId("threshold-select");
+const scoreRuleSelect = byId("score-rule-select");
 const traceFile = byId("trace-file");
 const restoreButton = byId("restore");
 const randomSampleButton = byId("upload-random");
@@ -84,6 +85,16 @@ function verify(condition, message) {
   if (!condition) throw new Error(t(message));
 }
 
+function validateThresholds(thresholds) {
+  verify(Array.isArray(thresholds), "The prediction file is missing its list of thresholds.");
+  const budgets = new Set();
+  for (const cut of thresholds) {
+    verify(cut && Number.isFinite(cut.fpr) && cut.fpr > 0 && cut.fpr < 1 && !budgets.has(cut.fpr), "Each threshold needs a different target false-positive rate between 0 and 1.");
+    verify(cut.threshold === null || Number.isFinite(cut.threshold), "Each threshold must be a finite score or null.");
+    budgets.add(cut.fpr);
+  }
+}
+
 function validate(data) {
   verify(data && typeof data === "object", "Open a prediction file exported by NRSW.");
   verify(Object.hasOwn(sourceNames, data.dataset), "The prediction file has an unknown data source.");
@@ -140,12 +151,16 @@ function validate(data) {
       );
     }
   }
-  verify(Array.isArray(data.thresholds), "The prediction file is missing its list of thresholds.");
-  const budgets = new Set();
-  for (const cut of data.thresholds) {
-    verify(cut && Number.isFinite(cut.fpr) && cut.fpr > 0 && cut.fpr < 1 && !budgets.has(cut.fpr), "Each threshold needs a different target false-positive rate between 0 and 1.");
-    verify(cut.threshold === null || Number.isFinite(cut.threshold), "Each threshold must be a finite score or null.");
-    budgets.add(cut.fpr);
+  validateThresholds(data.thresholds);
+  if (data.score_variants !== undefined) {
+    const alternative = data.score_variants?.maximum;
+    verify(alternative && Array.isArray(alternative.scores) &&
+      alternative.scores.length === data.examples.length && alternative.scores.every(Number.isFinite),
+      "The maximum rule needs one score per document.");
+    validateThresholds(alternative.thresholds);
+    verify(alternative.thresholds.length === data.thresholds.length &&
+      alternative.thresholds.every((cut, index) => cut.fpr === data.thresholds[index].fpr),
+      "The scoring rules must report the same false-positive rate targets.");
   }
   return data;
 }
@@ -179,7 +194,26 @@ function currentSample() {
 }
 
 function currentCut() {
-  return thresholdSelect.value === "" ? undefined : trace.thresholds[Number(thresholdSelect.value)];
+  return thresholdSelect.value === "" ? undefined : activeScores(trace).thresholds[Number(thresholdSelect.value)];
+}
+
+function activeScores(data) {
+  return scoreRuleSelect.value === "maximum" ? (data.score_variants?.maximum ?? data) : data;
+}
+
+function showThresholds(fpr) {
+  const { thresholds } = activeScores(trace);
+  thresholdSelect.replaceChildren(...thresholds.map((cut, i) => {
+    const suffix = cut.threshold === null ? t(" (unavailable)") : "";
+    return option(i, percentFormat.format(cut.fpr) + suffix);
+  }));
+  thresholdSelect.disabled = thresholds.length === 0;
+  if (thresholdSelect.disabled) thresholdSelect.append(option("", t("Score only")));
+  const saved = thresholds.findIndex((cut) => cut.fpr === fpr);
+  const primary = thresholds.findIndex((cut) => cut.fpr === 0.01 && cut.threshold !== null);
+  const available = thresholds.findIndex((cut) => cut.threshold !== null);
+  const preferred = [saved, primary, available].find((index) => index >= 0);
+  if (preferred !== undefined) thresholdSelect.value = preferred;
 }
 
 function showFitSummary() {
@@ -233,17 +267,12 @@ function useTrace(data, imported = false, imageUrl) {
   const savedSample = data.examples.findIndex((sample) => sample.id === data.selected_id);
   const firstEdit = data.examples.findIndex((sample) => data.dataset === "synthetic" ? sample.id === "number-edit" : sample.label === "forged");
   documentSelect.value = [savedSample, firstEdit, 0].find((index) => index >= 0);
-  thresholdSelect.replaceChildren(...data.thresholds.map((cut, i) => {
-    const suffix = cut.threshold === null ? t(" (unavailable)") : "";
-    return option(i, percentFormat.format(cut.fpr) + suffix);
-  }));
-  thresholdSelect.disabled = data.thresholds.length === 0;
-  if (thresholdSelect.disabled) thresholdSelect.append(option("", t("Score only")));
-  const saved = data.thresholds.findIndex((cut) => cut.fpr === data.selected_fpr);
-  const primary = data.thresholds.findIndex((cut) => cut.fpr === 0.01 && cut.threshold !== null);
-  const available = data.thresholds.findIndex((cut) => cut.threshold !== null);
-  const preferred = [saved, primary, available].find((index) => index >= 0);
-  if (preferred !== undefined) thresholdSelect.value = preferred;
+  byId("score-rule-control").hidden = !data.score_variants;
+  if (!data.score_variants) scoreRuleSelect.value = "mean";
+  if (data.selected_score_rule === "maximum" && data.score_variants) scoreRuleSelect.value = "maximum";
+  showThresholds(data.selected_fpr);
+  const specimen = builtIn.get("specimen");
+  if (specimen) renderEvaluation(activeScores(specimen));
   showFitSummary();
   showStatus("");
   byId("inspector").hidden = false;
@@ -465,14 +494,15 @@ function showDocument() {
 
 function showDecision() {
   const sample = currentSample();
+  const score = activeScores(trace).scores?.[Number(documentSelect.value)] ?? sample.score;
   const cut = currentCut();
   const threshold = cut?.threshold;
   const hasCut = Number.isFinite(threshold);
-  const review = hasCut && sample.score > threshold;
+  const review = hasCut && score > threshold;
   const decision = byId("decision-value");
   decision.textContent = t(hasCut ? (review ? "Flagged for review" : "Not flagged") : "Score only");
   decision.closest(".decision").classList.toggle("review", review);
-  byId("score-value").textContent = numberFormat.format(sample.score);
+  byId("score-value").textContent = numberFormat.format(score);
   byId("threshold-value").textContent = hasCut ? numberFormat.format(threshold) : t("Unavailable");
 }
 
@@ -562,6 +592,7 @@ function renderEvaluation(specimen) {
     .replace("{forged}", integerFormat.format(data.forged))
     .replace("{groups}", integerFormat.format(data.groups));
   const table = byId("evaluation-rates");
+  for (const body of [...table.tBodies]) body.remove();
   for (const target of targets) {
     const group = table.createTBody();
     const targetCell = element("th", percentFormat.format(target), "evaluation-target num");
@@ -569,7 +600,8 @@ function renderEvaluation(specimen) {
     targetCell.rowSpan = methods.size;
     for (const [id, rates] of methods) {
       const row = group.insertRow();
-      const methodCell = element("th", t(evaluationMethods[id]));
+      const label = id === "nrsw" ? t(evaluationMethods[id]) + " · " + t(scoreRuleSelect.value === "maximum" ? "Maximum" : "Equal-weight average") : t(evaluationMethods[id]);
+      const methodCell = element("th", label);
       methodCell.scope = "row";
       if (!row.previousElementSibling) row.append(targetCell);
       const rate = rates.get(target);
@@ -587,7 +619,14 @@ function renderEvaluation(specimen) {
 
 function downloadPrediction() {
   const sample = currentSample();
-  const json = JSON.stringify({ ...trace, examples: [sample], selected_id: sample.id, selected_fpr: currentCut()?.fpr }, null, 2);
+  const data = { ...trace, examples: [sample], selected_id: sample.id, selected_fpr: currentCut()?.fpr };
+  if (trace.score_variants) {
+    const maximum = trace.score_variants.maximum;
+    data.score_variants = { maximum: { thresholds: maximum.thresholds,
+      scores: [maximum.scores[Number(documentSelect.value)]] } };
+    data.selected_score_rule = scoreRuleSelect.value;
+  }
+  const json = JSON.stringify(data, null, 2);
   const file = new Blob([json + "\n"], { type: "application/json" });
   const url = URL.createObjectURL(file);
   const link = element("a");
@@ -854,6 +893,13 @@ sampleTechnique.addEventListener("change", updateSampleMatches);
 sourceSelect.addEventListener("change", () => useTrace(builtIn.get(sourceSelect.value)));
 documentSelect.addEventListener("change", showDocument);
 thresholdSelect.addEventListener("change", showDecision);
+scoreRuleSelect.addEventListener("change", () => {
+  const previousTarget = trace.thresholds[Number(thresholdSelect.value)]?.fpr;
+  showThresholds(previousTarget);
+  const specimen = builtIn.get("specimen");
+  if (specimen) renderEvaluation(activeScores(specimen));
+  showDecision();
+});
 byId("download").addEventListener("click", downloadPrediction);
 
 function loadExamples() {
@@ -881,7 +927,6 @@ function loadExamples() {
     randomForgedButton.hidden = forged === 0;
     byId("sample-picker").hidden = false;
     setupAlteredSampleFilters(specimen);
-    renderEvaluation(specimen);
   }
   sourceSelect.replaceChildren(...Array.from(builtIn.keys(), (source) => option(source, t(sourceNames[source]))));
   useTrace(builtIn.get(defaultSource));

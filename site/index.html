@@ -8,9 +8,9 @@
   <meta name="nrsw-prediction-api" content="https://thchien1224-nrsw-demo.hf.space" data-transport="gradio">
   <title>NRSW · Document forgery detection</title>
   <link rel="stylesheet" href="./styles.css">
-  <script src="./specimens/examples.js?model=equal-branch-mean" defer></script>
-  <script src="./locale.js?v=0.6.0" defer></script>
-  <script src="./demo.js?v=0.6.0" defer></script>
+  <script src="./specimens/examples.js?model=score-rules" defer></script>
+  <script src="./locale.js?v=0.6.1" defer></script>
+  <script src="./demo.js?v=0.6.1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inspect" data-translate>Skip to the demo</a>
@@ -98,6 +98,13 @@
         <div class="control-strip">
           <div class="select-control" id="source-control" hidden><label for="source-select" data-translate>Data</label><select id="source-select"></select></div>
           <div class="select-control"><label for="example-select" data-translate>Document</label><select id="example-select"></select></div>
+          <div class="select-control" id="score-rule-control" hidden>
+            <label for="score-rule-select" data-translate>Combine branch scores</label>
+            <select id="score-rule-select">
+              <option value="mean" data-translate>Equal-weight average</option>
+              <option value="maximum" data-translate>Maximum</option>
+            </select>
+          </div>
           <div class="select-control"><label for="threshold-select" data-translate>Target false-positive rate</label><select id="threshold-select"></select></div>
         </div>
         <div class="decision" aria-live="polite">
@@ -112,7 +119,7 @@
             <div><dt data-translate>Forgery score</dt><dd id="score-value"></dd></div>
             <div><dt data-translate>Threshold</dt><dd id="threshold-value"></dd></div>
           </dl>
-          <p class="decision-note" data-translate>The threshold comes from separate genuine documents. A score above it flags the document for review.</p>
+          <p class="decision-note" data-translate>Each scoring rule has its own threshold set on separate genuine documents. A score above it flags the document for review.</p>
           <button type="button" id="download" class="quiet-button" data-translate>Download this prediction</button>
         </div>
         <div class="inspection-grid">

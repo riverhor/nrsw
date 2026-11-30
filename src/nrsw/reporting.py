@@ -13,10 +13,10 @@ def write_json(path, data):
         stream.write("\n")
 
 
-def trace(model, dataset, calibration: Calibration | None):
+def trace(model, dataset, calibration: Calibration | None, *, score_rule="mean"):
     """Return combined scores and field energies from the refitted document branch."""
     query = _select(dataset, ("inference", "evaluation"))
-    batch, scores = score_rows(model, query, calibration)
+    batch, scores = score_rows(model, query, calibration, score_rule=score_rule)
     serving = model.document.teachers[-1].evidence
     measured = serving.evaluate(batch.local_features[batch.local_valid])
     complete = iter(zip(measured["alpha"], measured["energy"], strict=True))

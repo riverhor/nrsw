@@ -131,44 +131,55 @@ def _require_complete_model(model):
         raise TypeError("expected NRSW fitted with field classifiers")
 
 
-def _score(model, dataset, batch):
+def _score_identity(model, score_rule):
+    if score_rule == "mean":
+        return model.training_identity
+    if score_rule == "maximum":
+        return hashlib.sha256(f"{model.training_identity}:maximum".encode()).hexdigest()
+    raise ValueError("score rule must be mean or maximum")
+
+
+def _score(model, dataset, batch, *, score_rule="mean"):
     if dataset.pixel_features is None:
         raise ValueError("field classifiers need pixel measurements; run nrsw extract on the original images")
     return model.score(batch, dataset.pixel_features, dataset.pixel_available,
-                       signed_available=dataset.field_available)
+                       signed_available=dataset.field_available, score_rule=score_rule)
 
 
 def calibrate(model: FieldClassifierModel, dataset: FeatureDataset, fprs=DEFAULT_FPRS,
-              delta="0.05") -> Calibration:
+              delta="0.05", *, score_rule="mean") -> Calibration:
     """Choose thresholds from independent genuine calibration documents."""
     _require_complete_model(model)
     genuine = _select(dataset, ("calibration",))
     if len(set(genuine.groups)) != len(genuine):
         raise ValueError("calibration requires one genuine document per independent component")
     _require_disjoint(genuine, model.metadata["training_lineage"], "training/calibration")
-    scores = _score(model, genuine, feature_batch(genuine))
+    identity = _score_identity(model, score_rule)
+    scores = _score(model, genuine, feature_batch(genuine), score_rule=score_rule)
     cuts = {calibration_key(fpr): calibrate_scores(scores, fpr, delta) for fpr in fprs}
     if not cuts:
         raise ValueError("Provide at least one target false-positive rate")
-    return Calibration(model.training_identity, _lineage(genuine), cuts)
+    return Calibration(identity, _lineage(genuine), cuts)
 
 
-def score_rows(model: FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration | None = None):
+def score_rows(model: FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration | None = None,
+               *, score_rule="mean"):
     _require_complete_model(model)
     _require_disjoint(dataset, model.metadata["training_lineage"], "training/query")
+    identity = _score_identity(model, score_rule)
     if calibration is not None:
-        if model.training_identity != calibration.training_identity:
-            raise ValueError("calibration belongs to a different fitted model")
+        if identity != calibration.training_identity:
+            raise ValueError("calibration belongs to a different fitted model or scoring rule")
         _require_disjoint(dataset, calibration.lineage, "calibration/query")
     batch = feature_batch(dataset)
-    return batch, _score(model, dataset, batch)
+    return batch, _score(model, dataset, batch, score_rule=score_rule)
 
 
 def predict(model: FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration | None = None,
-            fpr="0.01") -> dict:
+            fpr="0.01", *, score_rule="mean") -> dict:
     """Score inference and evaluation rows. Scores above the cut are flagged."""
     query = _select(dataset, ("inference", "evaluation"))
-    batch, scores = score_rows(model, query, calibration)
+    batch, scores = score_rows(model, query, calibration, score_rule=score_rule)
     cut = calibration.cut(fpr) if calibration is not None else None
     rows = [{"id": identifier, "score": float(score), "local_available": bool(local),
              "flagged": None if cut is None else bool(score > cut.threshold)}
@@ -176,12 +187,13 @@ def predict(model: FieldClassifierModel, dataset: FeatureDataset, calibration: C
     return {"layout": model.layout.layout_id, "threshold": None if cut is None else cut.to_dict(), "rows": rows}
 
 
-def evaluate(model: FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration, fpr="0.01") -> dict:
+def evaluate(model: FieldClassifierModel, dataset: FeatureDataset, calibration: Calibration, fpr="0.01",
+             *, score_rule="mean") -> dict:
     """Report group-balanced FNR and FPR at the genuine-calibrated cut."""
     test = _select(dataset, ("evaluation",))
     if set(test.labels) != {0, 1}:
         raise ValueError("evaluation needs labeled genuine and forged documents")
-    _, scores = score_rows(model, test, calibration)
+    _, scores = score_rows(model, test, calibration, score_rule=score_rule)
     cut = calibration.cut(fpr)
     metrics = component_error_rates(scores, test.labels, test.groups, cut.threshold)
     return {"layout": model.layout.layout_id, "calibration": cut.to_dict(), **metrics}

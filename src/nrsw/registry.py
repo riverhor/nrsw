@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from threading import Lock
 
-from .api import Calibration, extractor_identity, load_model, predict
+from .api import Calibration, _score_identity, extractor_identity, load_model, predict
 from .encoders import sha256_file
 from .extraction import ImageEncoders, describe_rows
 from .field_classifiers import FieldClassifierModel
@@ -24,6 +24,7 @@ class _Route:
     registrar: LayoutRegistrar | AlignedLayoutRegistrar
     model: FieldClassifierModel
     calibration: Calibration
+    maximum_calibration: Calibration | None = None
 
 
 def _unique_object(pairs):
@@ -40,8 +41,9 @@ def _read_json(path, **options):
 def _load_route(layout_id, spec, directory):
     fields = ("layout", "model", "calibration")
     if (not isinstance(layout_id, str) or not layout_id.strip()
-            or not isinstance(spec, dict) or set(spec) != set(fields)
-            or any(not isinstance(spec[name], str) or not spec[name].strip() for name in fields)):
+            or not isinstance(spec, dict)
+            or set(spec) not in (set(fields), {*fields, "maximum_calibration"})
+            or any(not isinstance(value, str) or not value.strip() for value in spec.values())):
         raise ValueError(f"registry entry {layout_id!r} needs layout, model and calibration paths")
     layout_path, model_path, calibration_path = (directory / spec[name] for name in fields)
     registrar = _registrar(_read_json(layout_path), layout_path.parent)
@@ -53,7 +55,14 @@ def _load_route(layout_id, spec, directory):
         raise ValueError(f"registry entry {layout_id!r} geometry or feature dimensions differ from the fitted model")
     if calibration.training_identity != model.training_identity:
         raise ValueError(f"registry entry {layout_id!r} calibration belongs to a different fitted model")
-    return _Route(registrar, model, calibration)
+    maximum = None
+    if "maximum_calibration" in spec:
+        maximum = Calibration.from_dict(_read_json(directory / spec["maximum_calibration"]))
+        if (maximum.training_identity != _score_identity(model, "maximum") or maximum.lineage != calibration.lineage
+                or maximum.cuts.keys() != calibration.cuts.keys()
+                or any(maximum.cuts[key].available != cut.available for key, cut in calibration.cuts.items())):
+            raise ValueError(f"registry entry {layout_id!r} maximum calibration must use the same fit and genuine documents")
+    return _Route(registrar, model, calibration, maximum)
 
 
 class LayoutRegistry:
@@ -160,6 +169,12 @@ class LayoutRegistry:
                        candidate_fields=[], inner_fold=None)
             dataset = self._describe(route, row, require_alignment=True, image_format=image_format)
             result = trace(route.model, dataset, route.calibration)
+            if route.maximum_calibration is not None:
+                alternative = trace(route.model, dataset, route.maximum_calibration, score_rule="maximum")
+                result["score_variants"] = {
+                    "maximum": {"scores": [item["score"] for item in alternative["examples"]],
+                                "thresholds": alternative["thresholds"]},
+                }
             result["selected_fpr"] = cut.eta
             example = result["examples"][0]
             example["boxes"] = dataset.metadata["row_receipts"][0]["boxes"]

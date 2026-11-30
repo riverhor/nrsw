@@ -118,8 +118,10 @@ class FieldClassifierModel:
     def layout(self):
         return self.document.layout
 
-    def score(self, batch, pixel_features, pixel_available, *, signed_available=None):
-        """Average the available standardized document and field-family scores."""
+    def score(self, batch, pixel_features, pixel_available, *, signed_available=None, score_rule="mean"):
+        """Combine the available standardized document and field-family scores."""
+        if score_rule not in ("mean", "maximum"):
+            raise ValueError("score rule must be mean or maximum")
         scores = self.document.score(batch)
         pixels, pixel_mask, signed_mask = _measurements(batch, pixel_features, pixel_available, signed_available)
         if self.document_reference is None or not any((*self.signed_heads, *self.pixel_heads)):
@@ -138,8 +140,11 @@ class FieldClassifierModel:
                     branch_scores = branch.reference.standardize(branch.head.score(values[measured, field]))
                     family_best[measured] = np.maximum(family_best[measured], branch_scores)
                     family_available[measured] = True
-            scores[family_available] += family_best[family_available]
-            counts[family_available] += 1
+            if score_rule == "maximum":
+                scores[family_available] = np.maximum(scores[family_available], family_best[family_available])
+            else:
+                scores[family_available] += family_best[family_available]
+                counts[family_available] += 1
         return scores / counts
 
 

@@ -63,6 +63,24 @@ def test_one_score_per_available_family():
                 (document[1] + signed_max[1]) / 2, document[2]]
     result = model.score(batch, pixels, rows.pixel_available, signed_available=signed_mask)
     np.testing.assert_allclose(result, expected)
+    maximum = model.score(batch, pixels, rows.pixel_available, signed_available=signed_mask, score_rule="maximum")
+    np.testing.assert_allclose(maximum, [max(document[0], signed_max[0], pixel_max[0]),
+                                         max(document[1], signed_max[1]), document[2]])
+
+
+def test_scoring_rules_have_separate_calibration():
+    training, genuine, evaluation = example_data()
+    model = nrsw.fit(training)
+    mean = nrsw.calibrate(model, genuine, ("0.05",))
+    maximum = nrsw.calibrate(model, genuine, ("0.05",), score_rule="maximum")
+    assert maximum.lineage == mean.lineage
+    assert maximum.cut("0.05").threshold != mean.cut("0.05").threshold
+    result = nrsw.predict(model, evaluation, maximum, "0.05", score_rule="maximum")
+    assert all(row["flagged"] == (row["score"] > maximum.cut("0.05").threshold) for row in result["rows"])
+    with pytest.raises(ValueError, match="different fitted model or scoring rule"):
+        nrsw.predict(model, evaluation, mean, "0.05", score_rule="maximum")
+    with pytest.raises(ValueError, match="different fitted model or scoring rule"):
+        nrsw.predict(model, evaluation, maximum, "0.05")
 
 
 def test_cli_feature_workflow(tmp_path):
