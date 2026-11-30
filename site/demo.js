@@ -25,7 +25,7 @@ const fieldLabels = { name: "Name", number: "Permit number", valid_until: "Valid
 const referenceValues = { name: "Avery Rowan", number: "NB 094 381", valid_until: "18 NOV 2028" };
 const editedValues = { name: "Avery Robin", number: "NB 094 881", valid_until: "18 NOV 2030" };
 const sourceNames = { specimen: "Document images", synthetic: "Simulated features", custom: "Local model" };
-const completeModelSchema = "nrsw.field-classifier-model.v1";
+const completeModelSchema = "nrsw.field-classifier-model.v2";
 const editTechniques = {
   fraud_crop_and_replace: "Crop and replace",
   fraud_inpaint_and_rewrite: "Inpaint and rewrite"

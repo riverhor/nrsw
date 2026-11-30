@@ -2,9 +2,9 @@
 
 [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md)
 
-NRSW scores documents from a registered layout using genuine references and a small set of forgeries with suspected fields marked. It fits a document classifier from genuine-referenced spectral evidence and combines its score with scores for individual fields. Each eligible field can have a MobileNet descriptor classifier and a native-resolution pixel classifier. Independent genuine calibration documents set the cutoff for the combined score.
+NRSW scores documents from a registered layout using genuine references and a small set of forgeries with suspected fields marked. It fits a document classifier from genuine-referenced spectral evidence and averages its scaled score with up to two field-family scores. Each field family contributes its highest available scaled field score. Each eligible field can have a MobileNet descriptor classifier and a native-resolution pixel classifier. Independent genuine calibration documents set the cutoff for the combined score.
 
-Open the [online sample gallery](https://riverhor.github.io/nrsw/) to inspect scores, field measurements and decisions for 100 genuine and 100 altered synthetic identity cards. For offline use, open `site/index.html` from your local copy. The [IDSpace example](examples/idspace/README.md) reconstructs this detector from the publisher's raw images in two commands. To run a compatible upload service, see the [Space instructions](deploy/space/README.md).
+Open the [online sample gallery](https://riverhor.github.io/nrsw/) to inspect scores, field measurements and decisions for 100 genuine and 100 altered synthetic identity cards. For offline use, open `site/index.html` from your local copy. The [IDSpace example](examples/idspace/README.md) fits and evaluates a detector from the publisher's raw images in two commands. The [research results](docs/results.md) document the study's held-out comparisons and provide the numerical estimates. To run a compatible upload service, see the [Space instructions](deploy/space/README.md).
 
 ## Train and score a new layout
 
@@ -30,6 +30,6 @@ decisions = predict(model, data, cuts, fpr="0.05")
 save_model(model, "runs/card/model")
 ```
 
-Each image needs global and registered-field descriptors, native pixel measurements and their availability masks. To inspect the document branch's weights and evidence for each available field, use `nrsw predict --trace field-evidence.json` with a fitted model and feature file. The final document score can come from any available classifier. Positive detections have a score strictly above the cutoff.
+Each image needs global and registered-field descriptors, native pixel measurements and their availability masks. To inspect the document branch's weights and evidence for each available field, use `nrsw predict --trace field-evidence.json` with a fitted model and feature file. NRSW gives the document, MobileNet field and native-pixel field scores equal weight when all three are available. When a field family is unavailable, it averages the scores that remain. Positive detections have a score strictly above the cutoff.
 
-Saved field-classifier checkpoints use the schema `nrsw.field-classifier-model.v1`. An earlier checkpoint with that schema and its matching calibration file are supported. A document-only checkpoint requires a fresh fit and calibration from its training and calibration images.
+Saved checkpoints use the schema `nrsw.field-classifier-model.v2`. To move from an earlier checkpoint, fit the current detector and calibrate its thresholds using the original training and genuine calibration data.

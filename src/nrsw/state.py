@@ -10,7 +10,7 @@ from . import kernel
 from .field_classifiers import METHOD, PIXEL_DIMENSION, FieldClassifierModel, FieldHead, TailReference
 
 SCHEMA = 'nrsw.joint-model.v1'
-FIELD_SCHEMA = 'nrsw.field-classifier-model.v1'
+FIELD_SCHEMA = 'nrsw.field-classifier-model.v2'
 RECORDS = {c.__name__: c for c in (kernel.Layout, kernel.Teacher,
                                   kernel.EvidenceModel, kernel.StrengthReference,
                                   kernel.AnalyticHead, FieldClassifierModel, FieldHead, TailReference)}

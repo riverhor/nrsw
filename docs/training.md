@@ -33,8 +33,8 @@ nrsw predict-image --image data/query.png --layout data/layout.json --model runs
 ```
 
 - `features.npz` and `features.metadata.json` record the extracted features, extraction settings and field availability.
-- Keep the entire `model/` directory and `cuts.json` together. Scores strictly above the selected threshold flag the document for review.
-- Each eligible field needs enough tagged training forgeries and genuine variation to fit its field classifier. If a field measurement is missing on a query, the detector uses the remaining scores. If no field classifier can be fitted for the layout or the genuine document scores have zero spread, the detector uses the refitted document score and calibrates that score on independent genuine images.
+- Keep the entire `model/` directory and `cuts.json` together. Scores strictly above the selected threshold flag the document for review. Fit and calibrate a current checkpoint when migrating from an earlier scoring rule.
+- Each eligible field needs enough tagged training forgeries and genuine variation to fit its field classifier. NRSW averages the scaled document score and the strongest available field score from each available field family. An unavailable field family contributes no score or weight. If no field classifier can be fitted for the layout or the genuine document scores have zero spread, the detector uses the refitted document score and calibrates that score on independent genuine images.
 - `evaluation.json` gives each source group equal weight within each class when computing the false-positive rate (FPR) and false-negative rate (FNR). `FP`, `FN`, `TP` and `TN` count images.
 - At the default `--delta 0.05`, calibrating thresholds for 1%, 5% and 10% FPR requires at least 299, 59 and 29 independent genuine groups, respectively. `UNAVAILABLE_NO_FINITE_RANK` means the chosen target needs more genuine calibration groups. To inspect scores alone, run `predict` on a feature file without `--calibration`.
 

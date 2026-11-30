@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 import nrsw
+from nrsw.api import feature_batch
 from nrsw.cli import main
 from nrsw.field_classifiers import FieldClassifierModel
 from nrsw.reporting import trace
@@ -18,7 +19,7 @@ def test_calibrated_scores_survive_save_load(tmp_path):
     assert all(head is not None for head in model.signed_heads + model.pixel_heads)
     cuts = nrsw.calibrate(model, genuine, ("0.05",))
     model_path = tmp_path/"model"
-    assert nrsw.save_model(model, model_path)["schema"] == "nrsw.field-classifier-model.v1"
+    assert nrsw.save_model(model, model_path)["schema"] == "nrsw.field-classifier-model.v2"
     restored = nrsw.load_model(model_path)
     result = nrsw.predict(model, evaluation, cuts, "0.05")
     assert result == nrsw.predict(restored, evaluation, cuts, "0.05")
@@ -41,6 +42,27 @@ def test_archived_document_only_state_and_missing_pixels(tmp_path):
     with pytest.raises(ValueError,match="document-only"):
         nrsw.fit(training, field_classifiers=False)
     assert nrsw.fit(training, field_classifiers=True).training_identity == nrsw.fit(training).training_identity
+
+
+def test_one_score_per_available_family():
+    training, _, evaluation = example_data()
+    model = nrsw.fit(training)
+    rows = evaluation.subset(np.arange(3))
+    pixels = rows.pixel_features.copy()
+    pixels[1] = 0
+    signed_mask = rows.field_available.copy()
+    signed_mask[2] = False
+    pixels[2] = 0
+    batch = feature_batch(rows)
+    document = model.document_reference.standardize(model.document.score(batch))
+    signed_max = np.max([head.reference.standardize(head.head.score(batch.local_features[:, j]))
+                         for j, head in enumerate(model.signed_heads)], axis=0)
+    pixel_max = np.max([head.reference.standardize(head.head.score(pixels[:, j]))
+                        for j, head in enumerate(model.pixel_heads)], axis=0)
+    expected = [(document[0] + signed_max[0] + pixel_max[0]) / 3,
+                (document[1] + signed_max[1]) / 2, document[2]]
+    result = model.score(batch, pixels, rows.pixel_available, signed_available=signed_mask)
+    np.testing.assert_allclose(result, expected)
 
 
 def test_cli_feature_workflow(tmp_path):

@@ -1,0 +1,487 @@
+fusion_rule,evaluation,method,metric,target_fpr_pct,estimate_pct,pointwise95_low_pct,pointwise95_high_pct
+Equal-weight NRSW,IDSpace Original images and fit,Spectral,ROC FNR,1,19.057984902239365,17.95807966285911,20.19010210080761
+Equal-weight NRSW,IDSpace Original images and fit,Spectral,ROC FNR,5,11.04177233384726,10.308785348915448,11.810563303162228
+Equal-weight NRSW,IDSpace Original images and fit,Spectral,ROC FNR,10,7.719356860292738,7.155102135211746,8.311933049511813
+Equal-weight NRSW,IDSpace Original images and fit,Spectral,Calibrated FPR,1,0.3874531740407008,0.32327788042928024,0.46357022979874674
+Equal-weight NRSW,IDSpace Original images and fit,Spectral,Calibrated FPR,5,3.378408592352604,3.1454690435411106,3.61021280060719
+Equal-weight NRSW,IDSpace Original images and fit,Spectral,Calibrated FPR,10,7.844617264576514,7.475543565192142,8.207479273712497
+Equal-weight NRSW,IDSpace Original images and fit,Spectral,Calibrated FNR,1,24.204609569369026,23.161890751692553,25.271264095465895
+Equal-weight NRSW,IDSpace Original images and fit,Spectral,Calibrated FNR,5,13.246032455751932,12.47761496259348,14.037692135744082
+Equal-weight NRSW,IDSpace Original images and fit,Spectral,Calibrated FNR,10,8.897840372673755,8.31230560137511,9.506661473002252
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal,ROC FNR,1,31.64953120897726,30.333619851726723,32.8151604198473
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal,ROC FNR,5,19.040075070492204,18.23291079428793,19.882836938876135
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal,ROC FNR,10,13.388146697174529,12.745827588749801,14.043948102949882
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal,Calibrated FPR,1,0.44116065100739105,0.37929839983182034,0.5077866833229275
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal,Calibrated FPR,5,3.4302607840324875,3.19975661574871,3.6582678095083425
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal,Calibrated FPR,10,7.801506270178755,7.4368577250177195,8.168615331423734
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal,Calibrated FNR,1,39.23201159447465,38.240040683459085,40.22495544539146
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal,Calibrated FNR,5,22.5820464411521,21.86864269969534,23.324199815319638
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal,Calibrated FNR,10,15.551353066763786,14.972307435490372,16.1336136800217
+Equal-weight NRSW,IDSpace Original images and fit,Spectral weights and diagonal peak,ROC FNR,1,27.177722950870873,25.915192109925197,28.33438963570902
+Equal-weight NRSW,IDSpace Original images and fit,Spectral weights and diagonal peak,ROC FNR,5,15.899655758390276,15.105783135152423,16.70787262436259
+Equal-weight NRSW,IDSpace Original images and fit,Spectral weights and diagonal peak,ROC FNR,10,11.11921715804618,10.529884262116882,11.765456948070405
+Equal-weight NRSW,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FPR,1,0.4165251693046698,0.35367496333372717,0.48676507500590604
+Equal-weight NRSW,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FPR,5,3.467556324738731,3.239392377809558,3.699132225681438
+Equal-weight NRSW,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FPR,10,7.807686453095296,7.450899975954238,8.173384561530437
+Equal-weight NRSW,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FNR,1,34.680709824716146,33.65931344323792,35.743395571274405
+Equal-weight NRSW,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FNR,5,18.849394515993563,18.11345687270675,19.59310763600729
+Equal-weight NRSW,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FNR,10,13.013092953107256,12.429588934696625,13.603112651671609
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal weights and spectral peak,ROC FNR,1,19.61946078992795,18.489322865902167,20.760231736514225
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal weights and spectral peak,ROC FNR,5,11.384524702122922,10.62768272312905,12.173704173091773
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal weights and spectral peak,ROC FNR,10,7.927391713696135,7.353749449739488,8.530560136227173
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FPR,1,0.391181321926361,0.3248463698983609,0.4682294479036591
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FPR,5,3.375881853745514,3.1479194966139064,3.6042422051651983
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FPR,10,7.911746777024061,7.551700719193297,8.270619615190453
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FNR,1,24.861709434787937,23.809649801622772,25.927490377275788
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FNR,5,13.683591882457423,12.907589307985655,14.477395664309078
+Equal-weight NRSW,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FNR,10,9.129459290519048,8.530483049361017,9.742054749733509
+Equal-weight NRSW,IDSpace Original images and fit,Uniform pooling,ROC FNR,1,19.745278231151516,18.613138597461614,20.896169338326338
+Equal-weight NRSW,IDSpace Original images and fit,Uniform pooling,ROC FNR,5,11.474947853804911,10.722518772657944,12.260103148438889
+Equal-weight NRSW,IDSpace Original images and fit,Uniform pooling,ROC FNR,10,7.991901614011436,7.415226231523928,8.592852109523553
+Equal-weight NRSW,IDSpace Original images and fit,Uniform pooling,Calibrated FPR,1,0.39518982793920804,0.3291096370777229,0.4718052664087723
+Equal-weight NRSW,IDSpace Original images and fit,Uniform pooling,Calibrated FPR,5,3.3755645832630243,3.1469608739580166,3.6004479885578733
+Equal-weight NRSW,IDSpace Original images and fit,Uniform pooling,Calibrated FPR,10,7.884763845297155,7.524274223996829,8.242728441778317
+Equal-weight NRSW,IDSpace Original images and fit,Uniform pooling,Calibrated FNR,1,25.014994816293846,23.96597031347216,26.082177598762772
+Equal-weight NRSW,IDSpace Original images and fit,Uniform pooling,Calibrated FNR,5,13.776370451553554,13.001945497666085,14.573108386985261
+Equal-weight NRSW,IDSpace Original images and fit,Uniform pooling,Calibrated FNR,10,9.209595532770875,8.608254890142423,9.820903679424127
+Equal-weight NRSW,IDSpace Original images and fit,Whole-image classifier,ROC FNR,1,67.80902306135059,66.80649292904715,68.74910320287903
+Equal-weight NRSW,IDSpace Original images and fit,Whole-image classifier,ROC FNR,5,56.510103634733106,55.727986414313506,57.27375094460344
+Equal-weight NRSW,IDSpace Original images and fit,Whole-image classifier,ROC FNR,10,50.07627180589132,49.20090073386028,50.859398932266814
+Equal-weight NRSW,IDSpace Original images and fit,Whole-image classifier,Calibrated FPR,1,0.36308574634673146,0.3130836766182377,0.4141763570387994
+Equal-weight NRSW,IDSpace Original images and fit,Whole-image classifier,Calibrated FPR,5,3.5288528061827145,3.3023574954580224,3.7602562736942162
+Equal-weight NRSW,IDSpace Original images and fit,Whole-image classifier,Calibrated FPR,10,8.089348816835969,7.725716438056146,8.455430330390188
+Equal-weight NRSW,IDSpace Original images and fit,Whole-image classifier,Calibrated FNR,1,76.79393746914155,76.29313246762764,77.30048572788087
+Equal-weight NRSW,IDSpace Original images and fit,Whole-image classifier,Calibrated FNR,5,59.41288721910881,58.867577350583055,59.96816499109397
+Equal-weight NRSW,IDSpace Original images and fit,Whole-image classifier,Calibrated FNR,10,52.33395755699832,51.72109370601221,52.92535851225038
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral,ROC FNR,1,19.16054912667147,18.01848826697483,20.24899294519117
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral,ROC FNR,5,11.27721136562098,10.508424408070368,12.04044397733729
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral,ROC FNR,10,7.666223408697865,7.126283878889999,8.257960672809997
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FPR,1,0.3242513119705713,0.26676583346692084,0.38558048721496646
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FPR,5,3.486289345055291,3.2445357629748686,3.724360348431541
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FPR,10,7.819299783166279,7.449968312500701,8.189127065861486
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FNR,1,25.803316000293908,24.736998063124393,26.879856700441213
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FNR,5,13.28228357416215,12.523300398680691,14.038832142241846
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FNR,10,8.966134431093893,8.386000189638855,9.558907831747817
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal,ROC FNR,1,30.525703238741023,29.2165407022298,31.613650576300078
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal,ROC FNR,5,18.39757597874514,17.60285340786711,19.23401421661623
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal,ROC FNR,10,13.030318396684633,12.403205443786346,13.659670993976828
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FPR,1,0.3912173554160622,0.33310882711518336,0.45301876712030203
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FPR,5,3.31133444843801,3.0821999043091135,3.5436066086826297
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FPR,10,7.498692247983531,7.1236597079846,7.8715105520119675
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FNR,1,38.688428571554255,37.75553429282603,39.62299444326759
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FNR,5,21.953174559682378,21.241552455626014,22.68973235503106
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FNR,10,15.404108641497471,14.831958603559018,15.985842109480984
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,ROC FNR,1,26.772419376104303,25.55444508593571,28.016091443950167
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,ROC FNR,5,15.585653534076943,14.814732477672754,16.437229283992668
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,ROC FNR,10,10.842920095968585,10.23723534955858,11.46027781217739
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FPR,1,0.3680733086407253,0.31268434206011714,0.42632142277091567
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FPR,5,3.3761841835127626,3.135231247996185,3.6193136736371256
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FPR,10,7.7700156367767965,7.383607148306108,8.158501236212357
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FNR,1,35.19450109614633,34.20443426351326,36.21019731642016
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FNR,5,18.880156809044273,18.14766486276024,19.61387561960193
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FNR,10,12.819984785032155,12.243225356107292,13.392216707088087
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,ROC FNR,1,19.87778424717296,18.737129985649975,21.008842616243705
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,ROC FNR,5,11.724477008469112,10.959704164528784,12.500295285174499
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,ROC FNR,10,7.961611182799223,7.4131363835327,8.561683635640902
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FPR,1,0.32319315778520236,0.2661348079643504,0.38454709506794704
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FPR,5,3.4250842656339637,3.188705188400662,3.657935005076327
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FPR,10,7.849616252123339,7.492307838672616,8.214529072171036
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FNR,1,26.61612667675826,25.544262744109602,27.68395323201703
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FNR,5,13.89892199297246,13.128114646270268,14.669639886284507
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FNR,10,9.316737457892403,8.732470829828545,9.907010853424406
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Uniform pooling,ROC FNR,1,19.98824957459317,18.84507265802685,21.10879382470992
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Uniform pooling,ROC FNR,5,11.786383022599633,11.029134990038074,12.568298534008198
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Uniform pooling,ROC FNR,10,8.001224908709402,7.446258863662258,8.602636992898628
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FPR,1,0.32606353284285594,0.268706544490286,0.3877253806894246
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FPR,5,3.415295460553698,3.1779754698063964,3.6478189763606252
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FPR,10,7.836305832573995,7.479220958589259,8.201383176262475
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FNR,1,26.72317987442739,25.64778810856307,27.792524851875857
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FNR,5,13.986519510927304,13.214377980599934,14.761255743673829
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FNR,10,9.36509523862145,8.779114044745288,9.955100433072763
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,ROC FNR,1,68.03663071162644,67.08572463578494,69.0065410090598
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,ROC FNR,5,56.84771655329064,56.135368431235705,57.543509420833374
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,ROC FNR,10,50.58949962103179,49.76102244127196,51.35001194121603
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FPR,1,0.37228131714533214,0.31651285639757915,0.42960093173815717
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FPR,5,3.394241356181027,3.1671006505011645,3.6232337437987243
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FPR,10,7.90068010135781,7.538111831077814,8.269800951881754
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FNR,1,76.35210861885307,75.87843845890814,76.82924778497471
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FNR,5,59.96784419636523,59.47679622830763,60.46277866335674
+Equal-weight NRSW,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FNR,10,53.17625982184112,52.616318484296535,53.740599894012426
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,ROC FNR,1,23.983721247051218,22.71241566632879,25.257603447632906
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,ROC FNR,5,14.028645610956914,13.117904484818766,14.995546291571653
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,ROC FNR,10,9.482197500555506,8.812904973911127,10.211312695931161
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FPR,1,1.4776472838131238,1.3305366511564465,1.6248928662830584
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FPR,5,7.328466527173116,6.962540968320058,7.688505466192503
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FPR,10,14.671827189711227,14.157266957360253,15.196647848396388
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FNR,1,23.36300929206153,22.361235973110286,24.379200812566566
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FNR,5,11.7626329720445,11.073965870407877,12.474616363844584
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FNR,10,7.400822298832317,6.9091514516329475,7.926092965629467
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,ROC FNR,1,42.06272662797042,40.65622547353303,43.519375995951286
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,ROC FNR,5,25.920727771896015,24.787081039265736,27.047144648188223
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,ROC FNR,10,17.70857456280435,16.876130584038524,18.582714488862795
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FPR,1,2.95046256454389,2.7243876591801386,3.185452616664135
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FPR,5,10.971866281653224,10.474627831177653,11.471969108928713
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FPR,10,19.360235057878572,18.695734685063783,20.008015056549727
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FNR,1,34.94392469481322,34.02609793327444,35.885721559674145
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FNR,5,17.359768047454672,16.757873470554483,17.97647613210027
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FNR,10,10.714861779617525,10.275148889659633,11.156653705670356
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,ROC FNR,1,36.191374840829916,34.77887710510026,37.754676186921245
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,ROC FNR,5,21.25471988036656,20.17533589238271,22.355832729834653
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,ROC FNR,10,14.331839227104254,13.54566668593621,15.134432605460885
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FPR,1,2.1242717719617965,1.9381809890120703,2.3118508039510983
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FPR,5,9.229576745356777,8.797678107387533,9.654840079857243
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FPR,10,17.217240811987445,16.624659263805924,17.81315941286153
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FNR,1,32.23187257753065,31.26540226317019,33.24497952089196
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FNR,5,15.582591784228777,14.963122084939412,16.21118198618894
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FNR,10,9.918048384921905,9.461316057257843,10.38615357376149
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,ROC FNR,1,24.65903877295407,23.373791949769263,25.97745974750481
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,ROC FNR,5,14.479562765205936,13.545696430734179,15.45465717092777
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,ROC FNR,10,9.773074032468777,9.090096052764084,10.502908159158311
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FPR,1,1.5413123080557527,1.3918228059296005,1.6923035278368375
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FPR,5,7.472466898405949,7.1039472798406536,7.83522126847727
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FPR,10,15.008030195009729,14.497838210334336,15.529977842040433
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FNR,1,23.826465807626406,22.831305247338683,24.840992087145047
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FNR,5,11.99546816750147,11.31104974650239,12.712269425183488
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FNR,10,7.414022404183662,6.924646036039144,7.932899092260963
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,ROC FNR,1,24.75306847976398,23.464933764227585,26.072417705149533
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,ROC FNR,5,14.543183497622106,13.607351494294939,15.51618031886891
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,ROC FNR,10,9.826123085708735,9.145685677444195,10.5631760215987
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FPR,1,1.5491561835577605,1.3991489856484765,1.7008847276360342
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FPR,5,7.493700291361524,7.128477605274037,7.857801457053707
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FPR,10,15.053638046584098,14.543265235310992,15.580242341037819
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FNR,1,23.911437287993103,22.920459256229325,24.930125130260862
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FNR,5,12.04269879378894,11.355071614393427,12.75822978859792
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FNR,10,7.443880189752391,6.951954618036519,7.963620421450083
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,ROC FNR,1,67.8618209603548,66.8268051270376,68.85306252794668
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,ROC FNR,5,55.64946426090314,54.79147538503431,56.44028769437357
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,ROC FNR,10,48.67419075419984,47.74890245392159,49.516350108037095
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FPR,1,0.4180086944416322,0.36454697026903127,0.47306109943977587
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FPR,5,4.32573343092257,4.062109783672505,4.584385752920645
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FPR,10,10.381633326021172,9.953226487005443,10.806417063562371
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FNR,1,76.36012165871485,75.87258621421086,76.86335324112183
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FNR,5,56.870618757121264,56.26832279940189,57.47797645510211
+Equal-weight NRSW,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FNR,10,48.09169510984272,47.397148383819534,48.78024688750724
+Maximum control,IDSpace Original images and fit,Spectral,ROC FNR,1,22.58393160640493,21.352013072684038,23.76412904851171
+Maximum control,IDSpace Original images and fit,Spectral,ROC FNR,5,14.56455439952996,13.674827779816372,15.457377485395407
+Maximum control,IDSpace Original images and fit,Spectral,ROC FNR,10,10.439473127043131,9.758078175052482,11.16967360475519
+Maximum control,IDSpace Original images and fit,Spectral,Calibrated FPR,1,0.3616224351186258,0.29734789560904673,0.43467115134206286
+Maximum control,IDSpace Original images and fit,Spectral,Calibrated FPR,5,3.3044054720281686,3.097764218639263,3.5160388358405616
+Maximum control,IDSpace Original images and fit,Spectral,Calibrated FPR,10,8.15821057338598,7.813289484970696,8.491183703652144
+Maximum control,IDSpace Original images and fit,Spectral,Calibrated FNR,1,27.517512739996857,26.409008858658385,28.674915764322083
+Maximum control,IDSpace Original images and fit,Spectral,Calibrated FNR,5,16.90125960991157,16.02031364554717,17.825456385969893
+Maximum control,IDSpace Original images and fit,Spectral,Calibrated FNR,10,11.767533770998526,11.057180775008238,12.502860059810601
+Maximum control,IDSpace Original images and fit,Diagonal,ROC FNR,1,32.12332324311743,30.867272603514262,33.2807167839254
+Maximum control,IDSpace Original images and fit,Diagonal,ROC FNR,5,19.8809612649113,19.025024528278724,20.726892736730562
+Maximum control,IDSpace Original images and fit,Diagonal,ROC FNR,10,14.303790477938483,13.642675729960235,14.992455037891922
+Maximum control,IDSpace Original images and fit,Diagonal,Calibrated FPR,1,0.3848095463084832,0.3272170878893726,0.4459728576420528
+Maximum control,IDSpace Original images and fit,Diagonal,Calibrated FPR,5,3.33606221102899,3.127497801957128,3.544553300737965
+Maximum control,IDSpace Original images and fit,Diagonal,Calibrated FPR,10,7.723967473535597,7.380559703801201,8.064530179541695
+Maximum control,IDSpace Original images and fit,Diagonal,Calibrated FNR,1,40.26048054455662,39.28250555510461,41.25688599649615
+Maximum control,IDSpace Original images and fit,Diagonal,Calibrated FNR,5,23.37845142408348,22.62476086820739,24.15928394234163
+Maximum control,IDSpace Original images and fit,Diagonal,Calibrated FNR,10,16.47047245872481,15.849712442830246,17.101377864365197
+Maximum control,IDSpace Original images and fit,Spectral weights and diagonal peak,ROC FNR,1,29.78598957418815,28.4050974913308,31.00803751365867
+Maximum control,IDSpace Original images and fit,Spectral weights and diagonal peak,ROC FNR,5,18.312000683776525,17.466234117146186,19.158592663157727
+Maximum control,IDSpace Original images and fit,Spectral weights and diagonal peak,ROC FNR,10,13.099361800768927,12.451522524971717,13.788934544953449
+Maximum control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FPR,1,0.3638855140449754,0.3000763558435422,0.4351168680323534
+Maximum control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FPR,5,3.3467492167549753,3.1427836037778563,3.5529162562364287
+Maximum control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FPR,10,7.998685041285588,7.668465462866874,8.326958415770928
+Maximum control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FNR,1,37.444669882907135,36.42288073996558,38.53670322591638
+Maximum control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FNR,5,21.531640611971184,20.71758965675655,22.378394936284387
+Maximum control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FNR,10,14.95435867102992,14.306498788422497,15.614877367048395
+Maximum control,IDSpace Original images and fit,Diagonal weights and spectral peak,ROC FNR,1,23.320053434137172,22.06910779793498,24.479268601119532
+Maximum control,IDSpace Original images and fit,Diagonal weights and spectral peak,ROC FNR,5,15.014217835529484,14.121717986907685,15.930529821952193
+Maximum control,IDSpace Original images and fit,Diagonal weights and spectral peak,ROC FNR,10,10.742904976777053,10.052513247428807,11.479793003920891
+Maximum control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FPR,1,0.36215239107691266,0.29848106097358623,0.4345663905622488
+Maximum control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FPR,5,3.357617268795068,3.146353577826712,3.5682748720723234
+Maximum control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FPR,10,8.18813946261235,7.844889998544599,8.522728628976688
+Maximum control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FNR,1,28.410986939037784,27.28791513836019,29.577142501697086
+Maximum control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FNR,5,17.404897260320197,16.514180132321044,18.32489615062532
+Maximum control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FNR,10,12.089638663658352,11.366883196685844,12.830924876253336
+Maximum control,IDSpace Original images and fit,Uniform pooling,ROC FNR,1,23.500215839427245,22.2593683465011,24.667856730452282
+Maximum control,IDSpace Original images and fit,Uniform pooling,ROC FNR,5,15.156374762251955,14.268134382494909,16.073633286112592
+Maximum control,IDSpace Original images and fit,Uniform pooling,ROC FNR,10,10.84604438414671,10.157929439099329,11.591507270801918
+Maximum control,IDSpace Original images and fit,Uniform pooling,Calibrated FPR,1,0.3601090285511795,0.29575233707941007,0.432386672038293
+Maximum control,IDSpace Original images and fit,Uniform pooling,Calibrated FPR,5,3.3499148906550578,3.1421180168854677,3.55923189431395
+Maximum control,IDSpace Original images and fit,Uniform pooling,Calibrated FPR,10,8.197927388827015,7.8528981340277095,8.531350058848838
+Maximum control,IDSpace Original images and fit,Uniform pooling,Calibrated FNR,1,28.65037726630225,27.52458275829084,29.819935031035275
+Maximum control,IDSpace Original images and fit,Uniform pooling,Calibrated FNR,5,17.567002982302615,16.669717031156246,18.49479498011794
+Maximum control,IDSpace Original images and fit,Uniform pooling,Calibrated FNR,10,12.208795316477161,11.481788957229332,12.94860210329249
+Maximum control,IDSpace Original images and fit,Whole-image classifier,ROC FNR,1,67.80902306135059,66.80649292904715,68.74910320287903
+Maximum control,IDSpace Original images and fit,Whole-image classifier,ROC FNR,5,56.510103634733106,55.727986414313506,57.27375094460344
+Maximum control,IDSpace Original images and fit,Whole-image classifier,ROC FNR,10,50.07627180589132,49.20090073386028,50.859398932266814
+Maximum control,IDSpace Original images and fit,Whole-image classifier,Calibrated FPR,1,0.36308574634673146,0.3130836766182377,0.4141763570387994
+Maximum control,IDSpace Original images and fit,Whole-image classifier,Calibrated FPR,5,3.5288528061827145,3.3023574954580224,3.7602562736942162
+Maximum control,IDSpace Original images and fit,Whole-image classifier,Calibrated FPR,10,8.089348816835969,7.725716438056146,8.455430330390188
+Maximum control,IDSpace Original images and fit,Whole-image classifier,Calibrated FNR,1,76.79393746914155,76.29313246762764,77.30048572788087
+Maximum control,IDSpace Original images and fit,Whole-image classifier,Calibrated FNR,5,59.41288721910881,58.867577350583055,59.96816499109397
+Maximum control,IDSpace Original images and fit,Whole-image classifier,Calibrated FNR,10,52.33395755699832,51.72109370601221,52.92535851225038
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral,ROC FNR,1,23.384149486892547,22.12290107413777,24.507127249243148
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral,ROC FNR,5,14.743659699254266,13.858895713372089,15.615688857716126
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral,ROC FNR,10,10.551813254642274,9.846723821108759,11.257706607507782
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FPR,1,0.3500890818174659,0.29518718255374443,0.40826956723954616
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FPR,5,3.2962698131461416,3.0825775089152128,3.5075101922043928
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FPR,10,7.83528459074393,7.4945568557493285,8.173183477080588
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FNR,1,28.780021512784366,27.649377598550707,29.942961402407196
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FNR,5,17.194740985572814,16.305182800440758,18.100119420167694
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FNR,10,12.120160483333892,11.423885918030496,12.84140160623521
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal,ROC FNR,1,30.646522158305892,29.539512220390947,31.822269726577083
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal,ROC FNR,5,19.327497781946175,18.51922102599492,20.12452841966473
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal,ROC FNR,10,14.066086981907569,13.420111399557365,14.714235722195605
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FPR,1,0.3842839846782087,0.3311967451388185,0.43847178366828654
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FPR,5,3.3664973268423832,3.1504057634600025,3.5858756937765066
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FPR,10,7.829541204031814,7.473637195842191,8.183317522541147
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FNR,1,38.881116588404154,37.94633995599235,39.82694131634087
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FNR,5,22.434265826751314,21.720993135888147,23.175454730589774
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FNR,10,15.955977662213748,15.370487900097055,16.55991538500018
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,ROC FNR,1,30.056457634240683,28.75393610020986,31.189652844694812
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,ROC FNR,5,18.287062905158677,17.43893354859157,19.15118298770102
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,ROC FNR,10,13.03923633097075,12.380473615371109,13.713440854439629
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FPR,1,0.3527845626202288,0.2986941639105441,0.4088241973496225
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FPR,5,3.381463529186774,3.1707257294232956,3.5928407476193285
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FPR,10,7.8868142387477045,7.5387962037224545,8.219129164592543
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FNR,1,38.27880539726986,37.24380677883997,39.33799382618018
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FNR,5,21.406373256581215,20.612293899672515,22.208496728838263
+Maximum control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FNR,10,14.870697871707613,14.236773909231125,15.500220461186949
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,ROC FNR,1,24.302243636504997,23.02756727490169,25.42976168838189
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,ROC FNR,5,15.318154574860658,14.43354294771749,16.226239970101
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,ROC FNR,10,10.996033127957629,10.285743269376681,11.702525494632626
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FPR,1,0.3467704853025546,0.29184773495241473,0.40358681750812775
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FPR,5,3.2910282586930353,3.0787630344557506,3.49941208285523
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FPR,10,7.863329192118614,7.527736866583983,8.196125582512122
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FNR,1,29.879409360638867,28.752116299360118,31.03800095556912
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FNR,5,17.908032482599072,17.006343041575374,18.819504612036063
+Maximum control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FNR,10,12.612791327839444,11.897485053375219,13.34505389873092
+Maximum control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,ROC FNR,1,24.45359197272249,23.18095607760492,25.582407481201948
+Maximum control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,ROC FNR,5,15.436070111385627,14.543159056108633,16.340541274689354
+Maximum control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,ROC FNR,10,11.078409685891453,10.36305554348617,11.791610844282289
+Maximum control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FPR,1,0.34812833265836446,0.29342567222672206,0.40500535053378783
+Maximum control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FPR,5,3.2879276208475354,3.075974042352886,3.496924409824171
+Maximum control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FPR,10,7.863421473006874,7.5264481200361635,8.195961168729536
+Maximum control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FNR,1,30.072711017870198,28.946682112907332,31.231243700026962
+Maximum control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FNR,5,18.020715627684144,17.119284188448216,18.93895259649319
+Maximum control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FNR,10,12.711022009000718,11.987949717265897,13.444476418945083
+Maximum control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,ROC FNR,1,68.03663071162644,67.08572463578494,69.0065410090598
+Maximum control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,ROC FNR,5,56.84771655329064,56.135368431235705,57.543509420833374
+Maximum control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,ROC FNR,10,50.58949962103179,49.76102244127196,51.35001194121603
+Maximum control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FPR,1,0.37228131714533214,0.31651285639757915,0.42960093173815717
+Maximum control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FPR,5,3.394241356181027,3.1671006505011645,3.6232337437987243
+Maximum control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FPR,10,7.90068010135781,7.538111831077814,8.269800951881754
+Maximum control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FNR,1,76.35210861885307,75.87843845890814,76.82924778497471
+Maximum control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FNR,5,59.96784419636523,59.47679622830763,60.46277866335674
+Maximum control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FNR,10,53.17625982184112,52.616318484296535,53.740599894012426
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,ROC FNR,1,27.971823638775135,26.658050943219767,29.310838118295592
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,ROC FNR,5,17.766802261541592,16.68894208567774,18.828554164168633
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,ROC FNR,10,12.485042221704354,11.659894427142824,13.308695267093686
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FPR,1,1.292601252348329,1.157487464739912,1.4291830531158252
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FPR,5,6.255007776202849,5.95375174103276,6.56239295416962
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FPR,10,13.218410230558089,12.76889433609789,13.664226584207983
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FNR,1,27.67162318117684,26.575615484959336,28.825894311052153
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FNR,5,15.971217225376094,15.134226387847386,16.84504709687355
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FNR,10,10.331746074476769,9.706510997562162,10.994990097878006
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,ROC FNR,1,41.61085844792942,40.27082550079839,42.97983336114137
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,ROC FNR,5,26.079667290425217,24.97271201275911,27.14371264403055
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,ROC FNR,10,18.38631307396565,17.552073514598113,19.2584323497947
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FPR,1,2.529475394575501,2.3294875273151425,2.739139044799645
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FPR,5,10.334024297469991,9.855390838564343,10.803874153828199
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FPR,10,18.54012777299675,17.932383442207204,19.139194382572306
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FNR,1,36.26419272299685,35.348629672341055,37.20919402741087
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FNR,5,18.531087221571475,17.880529325977488,19.19382892306219
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FNR,10,11.858968087800463,11.378288038430739,12.337718250716602
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,ROC FNR,1,37.47326732267809,36.05383997519995,38.809224244288515
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,ROC FNR,5,22.7330226252441,21.61068288942997,23.806371471533684
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,ROC FNR,10,15.834303349363775,15.023849361306022,16.664026626987354
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FPR,1,1.4741660971617563,1.335197209531403,1.6139342691142722
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FPR,5,7.445737958838155,7.101895831751376,7.793857392982293
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FPR,10,15.189359503841695,14.680769229755157,15.702985194454284
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FNR,1,36.02711379449747,35.038671597415295,37.0715918566173
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FNR,5,18.880478646112074,18.166279272642992,19.630826277512938
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FNR,10,11.934481521059373,11.405610788456267,12.473120556530732
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,ROC FNR,1,28.707349239443353,27.382604654393464,30.05819376862672
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,ROC FNR,5,18.255363499987027,17.15847138819928,19.3086268592537
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,ROC FNR,10,12.852239102848644,12.0302331407911,13.703780910357697
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FPR,1,1.2880056641130349,1.1555112914894872,1.4228390057077045
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FPR,5,6.391064081254991,6.088568186436221,6.700161618989966
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FPR,10,13.43418843440991,12.984077635823404,13.887874656012006
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FNR,1,28.407660952920196,27.30417997492506,29.570430226853432
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FNR,5,16.32211701029428,15.495791781478472,17.194855981596902
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FNR,10,10.523891887287878,9.898635184819435,11.1782068479719
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,ROC FNR,1,28.900082563422032,27.55495915018162,30.22586905044961
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,ROC FNR,5,18.36967301595043,17.286182268766826,19.43682217605659
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,ROC FNR,10,12.928939578880268,12.102939600972128,13.78341071704963
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FPR,1,1.2862523272361153,1.1526339733935744,1.421249928811886
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FPR,5,6.38086748253518,6.079677669888238,6.689238176445276
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FPR,10,13.44617879782435,12.995192231636631,13.898543381333452
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FNR,1,28.59066731713341,27.48383053166627,29.755076349603858
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FNR,5,16.44229210599466,15.611688634495458,17.31417628464847
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FNR,10,10.589070068088722,9.9628172870556,11.246356224473653
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,ROC FNR,1,67.8618209603548,66.8268051270376,68.85306252794668
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,ROC FNR,5,55.64946426090314,54.79147538503431,56.44028769437357
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,ROC FNR,10,48.67419075419984,47.74890245392159,49.516350108037095
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FPR,1,0.4180086944416322,0.36454697026903127,0.47306109943977587
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FPR,5,4.32573343092257,4.062109783672505,4.584385752920645
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FPR,10,10.381633326021172,9.953226487005443,10.806417063562371
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FNR,1,76.36012165871485,75.87258621421086,76.86335324112183
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FNR,5,56.870618757121264,56.26832279940189,57.47797645510211
+Maximum control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FNR,10,48.09169510984272,47.397148383819534,48.78024688750724
+Document-only control,IDSpace Original images and fit,Spectral,ROC FNR,1,13.37636226926391,12.350899717330742,14.38159264231465
+Document-only control,IDSpace Original images and fit,Spectral,ROC FNR,5,7.98050828376548,7.32260594955817,8.670569830229166
+Document-only control,IDSpace Original images and fit,Spectral,ROC FNR,10,5.887912778573036,5.377356429027856,6.4376671082092605
+Document-only control,IDSpace Original images and fit,Spectral,Calibrated FPR,1,0.38086256088780895,0.30888891701258814,0.4633903699532023
+Document-only control,IDSpace Original images and fit,Spectral,Calibrated FPR,5,3.5163272136163704,3.245388350495821,3.798587843144286
+Document-only control,IDSpace Original images and fit,Spectral,Calibrated FPR,10,7.929205442217049,7.504643508382269,8.359612008081344
+Document-only control,IDSpace Original images and fit,Spectral,Calibrated FNR,1,17.44162160025352,16.48781485314366,18.443512749901174
+Document-only control,IDSpace Original images and fit,Spectral,Calibrated FNR,5,9.201962513827192,8.52132486077119,9.892731168889007
+Document-only control,IDSpace Original images and fit,Spectral,Calibrated FNR,10,6.6041947110666515,6.053216863727302,7.152200975848485
+Document-only control,IDSpace Original images and fit,Diagonal,ROC FNR,1,33.6593214378559,32.31420185513659,34.86199653020342
+Document-only control,IDSpace Original images and fit,Diagonal,ROC FNR,5,20.55831463291008,19.653530738004335,21.48716545881634
+Document-only control,IDSpace Original images and fit,Diagonal,ROC FNR,10,14.654758703078459,13.954312431975707,15.389790395109713
+Document-only control,IDSpace Original images and fit,Diagonal,Calibrated FPR,1,0.3650974697107759,0.31458609736565313,0.41634948407073663
+Document-only control,IDSpace Original images and fit,Diagonal,Calibrated FPR,5,3.3501829446638096,3.123330572816475,3.5842447609063703
+Document-only control,IDSpace Original images and fit,Diagonal,Calibrated FPR,10,7.704196512942525,7.3207236113571925,8.079846873488354
+Document-only control,IDSpace Original images and fit,Diagonal,Calibrated FNR,1,43.101127661653216,42.10066920174025,44.11453830823065
+Document-only control,IDSpace Original images and fit,Diagonal,Calibrated FNR,5,24.22794946597541,23.432429251306992,25.050241418287115
+Document-only control,IDSpace Original images and fit,Diagonal,Calibrated FNR,10,16.97369575729148,16.31552370627458,17.651735764888826
+Document-only control,IDSpace Original images and fit,Spectral weights and diagonal peak,ROC FNR,1,22.847081402810304,21.691046348468536,23.945167301665027
+Document-only control,IDSpace Original images and fit,Spectral weights and diagonal peak,ROC FNR,5,14.295609067089012,13.51666610835138,15.09244206092534
+Document-only control,IDSpace Original images and fit,Spectral weights and diagonal peak,ROC FNR,10,10.518389078136078,9.910381858018843,11.150568999802514
+Document-only control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FPR,1,0.388991188845016,0.33226632457701966,0.4484461612205122
+Document-only control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FPR,5,3.362858823248174,3.126568489469081,3.6086879907585527
+Document-only control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FPR,10,7.680221938172858,7.304619453830728,8.063955115806362
+Document-only control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FNR,1,29.255357229407736,28.249986076264367,30.279117126188446
+Document-only control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FNR,5,16.661479221366523,15.921358746670093,17.425513706274856
+Document-only control,IDSpace Original images and fit,Spectral weights and diagonal peak,Calibrated FNR,10,12.012929319550375,11.409028042411473,12.622403804982877
+Document-only control,IDSpace Original images and fit,Diagonal weights and spectral peak,ROC FNR,1,13.583143189719422,12.558814078965389,14.594132087397082
+Document-only control,IDSpace Original images and fit,Diagonal weights and spectral peak,ROC FNR,5,8.106751979310523,7.447919302207129,8.798391014354536
+Document-only control,IDSpace Original images and fit,Diagonal weights and spectral peak,ROC FNR,10,5.978139640620284,5.467658635495607,6.531928324377522
+Document-only control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FPR,1,0.40605524338249355,0.336107165004556,0.48172051827759216
+Document-only control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FPR,5,3.5133909236385317,3.2449474675663432,3.783229117450193
+Document-only control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FPR,10,8.08676143650231,7.665180285216497,8.498307700339172
+Document-only control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FNR,1,17.633045003654313,16.658454395165137,18.634708890743493
+Document-only control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FNR,5,9.32932849546732,8.642957211070767,10.028551726034687
+Document-only control,IDSpace Original images and fit,Diagonal weights and spectral peak,Calibrated FNR,10,6.666183507652755,6.122401310900784,7.2193756344241455
+Document-only control,IDSpace Original images and fit,Uniform pooling,ROC FNR,1,13.62818437338885,12.608158350254849,14.636759014254778
+Document-only control,IDSpace Original images and fit,Uniform pooling,ROC FNR,5,8.144328033915228,7.478341338340378,8.831491444697546
+Document-only control,IDSpace Original images and fit,Uniform pooling,ROC FNR,10,6.005233055113875,5.491128095549733,6.557440748578092
+Document-only control,IDSpace Original images and fit,Uniform pooling,Calibrated FPR,1,0.40478791918373785,0.3358432416641354,0.4800108170778353
+Document-only control,IDSpace Original images and fit,Uniform pooling,Calibrated FPR,5,3.49043055977411,3.225886652351704,3.757220320357057
+Document-only control,IDSpace Original images and fit,Uniform pooling,Calibrated FPR,10,8.112291603388343,7.687197033055191,8.524467860060689
+Document-only control,IDSpace Original images and fit,Uniform pooling,Calibrated FNR,1,17.72077706281557,16.747397874930403,18.72121245291342
+Document-only control,IDSpace Original images and fit,Uniform pooling,Calibrated FNR,5,9.381343884013711,8.699032083126118,10.080380977107648
+Document-only control,IDSpace Original images and fit,Uniform pooling,Calibrated FNR,10,6.690432401844878,6.14716685449441,7.238882670112794
+Document-only control,IDSpace Original images and fit,Whole-image classifier,ROC FNR,1,67.80902306135059,66.80649292904715,68.74910320287903
+Document-only control,IDSpace Original images and fit,Whole-image classifier,ROC FNR,5,56.510103634733106,55.727986414313506,57.27375094460344
+Document-only control,IDSpace Original images and fit,Whole-image classifier,ROC FNR,10,50.07627180589132,49.20090073386028,50.859398932266814
+Document-only control,IDSpace Original images and fit,Whole-image classifier,Calibrated FPR,1,0.36308574634673146,0.3130836766182377,0.4141763570387994
+Document-only control,IDSpace Original images and fit,Whole-image classifier,Calibrated FPR,5,3.5288528061827145,3.3023574954580224,3.7602562736942162
+Document-only control,IDSpace Original images and fit,Whole-image classifier,Calibrated FPR,10,8.089348816835969,7.725716438056146,8.455430330390188
+Document-only control,IDSpace Original images and fit,Whole-image classifier,Calibrated FNR,1,76.79393746914155,76.29313246762764,77.30048572788087
+Document-only control,IDSpace Original images and fit,Whole-image classifier,Calibrated FNR,5,59.41288721910881,58.867577350583055,59.96816499109397
+Document-only control,IDSpace Original images and fit,Whole-image classifier,Calibrated FNR,10,52.33395755699832,51.72109370601221,52.92535851225038
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral,ROC FNR,1,12.537795171043566,11.662973985799754,13.563690652991722
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral,ROC FNR,5,7.79828949760552,7.152387637981408,8.456624998890204
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral,ROC FNR,10,5.7768069553167,5.2605391815206435,6.3082234003540565
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FPR,1,0.3924521615875266,0.3170491401882038,0.4829717152925428
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FPR,5,3.4778320213627616,3.2123641625324826,3.754495595301373
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FPR,10,8.064164922997309,7.622688231919272,8.511510832370096
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FNR,1,16.860627884023792,15.920904542068937,17.820158742511087
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FNR,5,8.973508980499277,8.311924587734673,9.638789751233821
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral,Calibrated FNR,10,6.425539035172242,5.889130966483197,6.968101880360148
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal,ROC FNR,1,31.93333716091232,30.681927073234288,33.184844094972675
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal,ROC FNR,5,19.89519678088346,18.996251374689717,20.77121139401317
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal,ROC FNR,10,14.575869667670313,13.878252579528459,15.277334405483595
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FPR,1,0.38521733994802737,0.32960841527876206,0.4417984437751002
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FPR,5,3.2822976077981396,3.037416714301182,3.5243125205654557
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FPR,10,7.474256268772568,7.083837868104071,7.864776661794233
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FNR,1,40.099899098165295,39.14129160287167,41.066163394217945
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FNR,5,23.512773239820206,22.721886177177254,24.305099797990913
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal,Calibrated FNR,10,16.910749487574954,16.25613453101913,17.578965499082077
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,ROC FNR,1,22.11024062726631,20.980781758790418,23.164527141023065
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,ROC FNR,5,13.938815993828998,13.195683139878447,14.733405111754497
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,ROC FNR,10,10.439694743818116,9.830153721475732,11.038897435589838
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FPR,1,0.4020537682944664,0.34374413357210354,0.4639024629681188
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FPR,5,3.4003187118220777,3.152047462433769,3.651887179319518
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FPR,10,7.493454208992835,7.099566310585479,7.900020732439563
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FNR,1,27.97139409462818,26.979904845971287,28.956909044338364
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FNR,5,16.207854125241113,15.484456243132849,16.94084181144382
+Document-only control,IDSpace Common quality-85 JPEG with refit,Spectral weights and diagonal peak,Calibrated FNR,10,11.98239470305603,11.386104327942048,12.588053662093362
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,ROC FNR,1,12.918162643955258,11.96940360902564,13.905823051514467
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,ROC FNR,5,7.945512786144965,7.293862215714379,8.618584265489698
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,ROC FNR,10,5.896293825167689,5.383960395640832,6.442506999624543
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FPR,1,0.4091602755560054,0.3355821966085632,0.4914356304770901
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FPR,5,3.4937772799882985,3.236035133179777,3.765815801722295
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FPR,10,8.104691173658217,7.682828236088611,8.532143322941627
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FNR,1,17.158523238558285,16.200233676949388,18.101982086567986
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FNR,5,9.136004160311584,8.477041927388735,9.804214077574146
+Document-only control,IDSpace Common quality-85 JPEG with refit,Diagonal weights and spectral peak,Calibrated FNR,10,6.534043053605728,6.001546224473281,7.0775648325200375
+Document-only control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,ROC FNR,1,12.952395727275418,12.011346220343274,13.936080127638379
+Document-only control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,ROC FNR,5,7.953276120799318,7.3006841289620725,8.622388599760896
+Document-only control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,ROC FNR,10,5.897820859535604,5.388355840606339,6.442242018134276
+Document-only control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FPR,1,0.4101692132676362,0.3362517823394418,0.49322489098551064
+Document-only control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FPR,5,3.478750435917338,3.2218441562116813,3.7482598461071177
+Document-only control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FPR,10,8.10650690999291,7.6828156683104964,8.532003473452631
+Document-only control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FNR,1,17.188812504139584,16.224891266122462,18.135916261826274
+Document-only control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FNR,5,9.152166628888697,8.490304985542023,9.820856198383753
+Document-only control,IDSpace Common quality-85 JPEG with refit,Uniform pooling,Calibrated FNR,10,6.538424005217623,6.004444411611637,7.080527793004073
+Document-only control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,ROC FNR,1,68.03663071162644,67.08572463578494,69.0065410090598
+Document-only control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,ROC FNR,5,56.84771655329064,56.135368431235705,57.543509420833374
+Document-only control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,ROC FNR,10,50.58949962103179,49.76102244127196,51.35001194121603
+Document-only control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FPR,1,0.37228131714533214,0.31651285639757915,0.42960093173815717
+Document-only control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FPR,5,3.394241356181027,3.1671006505011645,3.6232337437987243
+Document-only control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FPR,10,7.90068010135781,7.538111831077814,8.269800951881754
+Document-only control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FNR,1,76.35210861885307,75.87843845890814,76.82924778497471
+Document-only control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FNR,5,59.96784419636523,59.47679622830763,60.46277866335674
+Document-only control,IDSpace Common quality-85 JPEG with refit,Whole-image classifier,Calibrated FNR,10,53.17625982184112,52.616318484296535,53.740599894012426
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,ROC FNR,1,15.136527720000199,14.082953776572532,16.24736941676446
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,ROC FNR,5,9.28805882151543,8.57977083484408,10.033286192240292
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,ROC FNR,10,6.814182407787418,6.255393298464563,7.422197411822079
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FPR,1,0.8588230724016516,0.7537499657242414,0.9747948595854009
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FPR,5,7.143341397804101,6.754828663393066,7.537653700410889
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FPR,10,14.593223207957882,14.017308598891367,15.17238162207654
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FNR,1,16.873224665215186,15.93995955386874,17.82524070116145
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FNR,5,8.301331408281044,7.683366724731294,8.92588070767028
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral,Calibrated FNR,10,5.6113818984318735,5.138987236972774,6.0989536607479975
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,ROC FNR,1,44.43658522096632,42.90239625602551,45.82347799267569
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,ROC FNR,5,27.755890521751546,26.617839741040374,28.892173510725996
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,ROC FNR,10,19.615151111208906,18.741975609092925,20.532126954640884
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FPR,1,2.768678882195448,2.5461275248051027,2.9977078965371295
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FPR,5,11.369851781073875,10.84847708850106,11.885372371840301
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FPR,10,20.00708717221828,19.317889972881726,20.675780942397036
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FNR,1,37.79546985914414,36.83834972989138,38.74849384699237
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FNR,5,18.725029072002016,18.045532031150834,19.422577443194605
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal,Calibrated FNR,10,12.108088871282481,11.607558592625072,12.634186298061472
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,ROC FNR,1,29.517801443799346,28.222968197965262,30.82963417129117
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,ROC FNR,5,18.573534491124327,17.641080076252866,19.514867298172813
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,ROC FNR,10,13.4620196421813,12.750456364708837,14.2048122035332
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FPR,1,2.3539281425421565,2.153795042740992,2.565738202283926
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FPR,5,10.038815099332906,9.55071458804405,10.52501561304743
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FPR,10,18.23314529124903,17.603339763992942,18.8576931368682
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FNR,1,26.6546854715416,25.713868249867094,27.610059645020954
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FNR,5,13.737162244924427,13.102006010971195,14.380657046137747
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Spectral weights and diagonal peak,Calibrated FNR,10,9.311724324052951,8.830296707767532,9.801572499199919
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,ROC FNR,1,15.462798851159517,14.431865986591175,16.614607592661933
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,ROC FNR,5,9.470634378983503,8.738177764816848,10.230759774378294
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,ROC FNR,10,6.908147683913319,6.336372919698668,7.5044355556590325
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FPR,1,0.9652756685003322,0.8525877186969169,1.084997311550122
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FPR,5,7.62736959743737,7.231001452413295,8.024249813504719
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FPR,10,15.526747219972325,14.929157258410392,16.115210447883964
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FNR,1,16.858526526347816,15.925085021924133,17.801713947233253
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FNR,5,8.168290850261949,7.560728635199288,8.784058008385657
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Diagonal weights and spectral peak,Calibrated FNR,10,5.473042613038529,5.01506312330307,5.951143474142875
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,ROC FNR,1,15.467811305063048,14.4409920996541,16.613782043152774
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,ROC FNR,5,9.473871718568871,8.741383746653478,10.233502457593712
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,ROC FNR,10,6.889251781177151,6.326448687947604,7.498332003463864
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FPR,1,0.9680924327562352,0.8557850097870474,1.0858143050141742
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FPR,5,7.710199165007369,7.310407574802007,8.111700082894604
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FPR,10,15.773165315322915,15.173780798087305,16.36572570481506
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FNR,1,16.861480544010742,15.931436957055285,17.80404307531325
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FNR,5,8.125773419115818,7.519413386582282,8.738886829640684
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Uniform pooling,Calibrated FNR,10,5.408539911315952,4.9570228769286215,5.878798672089078
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,ROC FNR,1,67.8618209603548,66.8268051270376,68.85306252794668
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,ROC FNR,5,55.64946426090314,54.79147538503431,56.44028769437357
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,ROC FNR,10,48.67419075419984,47.74890245392159,49.516350108037095
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FPR,1,0.4180086944416322,0.36454697026903127,0.47306109943977587
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FPR,5,4.32573343092257,4.062109783672505,4.584385752920645
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FPR,10,10.381633326021172,9.953226487005443,10.806417063562371
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FNR,1,76.36012165871485,75.87258621421086,76.86335324112183
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FNR,5,56.870618757121264,56.26832279940189,57.47797645510211
+Document-only control,IDSpace Common quality-85 JPEG test with original fit and threshold,Whole-image classifier,Calibrated FNR,10,48.09169510984272,47.397148383819534,48.78024688750724

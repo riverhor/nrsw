@@ -104,7 +104,7 @@ const simplifiedChinese = {
   "Learn local evidence": "学习局部证据",
   "Mark one or two fields that may have been edited in each forged training document. NRSW compares them with the same fields on genuine documents to learn which changes are associated with forgery.": "在每张训练伪件上标出一个或两个可能被篡改的字段。NRSW 将其与真件的对应字段比较，学习哪些变化可能是篡改迹象。",
   "Score and calibrate": "评分和校准",
-  "The document classifier combines global features with ordered fields, their weighted summary and peak evidence. The detector takes the highest standardized score across the document and available field classifiers. Separate genuine documents set the threshold.": "文件分类器整合全图特征、各字段特征、字段加权汇总及最强字段证据。检测器取文件与可用字段分类器中最高的标准化分数，阈值由独立真件设定。",
+  "The document classifier combines whole-image features with ordered fields, their weighted summary and peak evidence. Each field family contributes its highest available standardized field score. The detector averages the document and available field-family scores. Separate genuine documents set the threshold.": "文件分类器整合全图特征、有序字段特征、加权摘要和峰值证据。每类字段分类器提供最高的可用标准化分数，再与文件分数取等权平均。阈值由独立真件设定。",
   "Try your own layout": "试用自己的文件版式",
   "Train a detector and score new images on your computer. Open a prediction file from NRSW 0.5 or later to inspect its scores. The file stays in your browser.": "在本地电脑上训练检测器并对新影像评分。可在此打开 NRSW 0.5 或更新版本导出的预测文件查看分数，文件保留在浏览器中。",
   "Training guide": "训练指南（英文）",

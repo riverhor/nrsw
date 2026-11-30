@@ -8,9 +8,9 @@
   <meta name="nrsw-prediction-api" content="https://thchien1224-nrsw-demo.hf.space" data-transport="gradio">
   <title>NRSW · Document forgery detection</title>
   <link rel="stylesheet" href="./styles.css">
-  <script src="./specimens/examples.js?model=field-classifiers" defer></script>
-  <script src="./locale.js?v=0.5.0" defer></script>
-  <script src="./demo.js?v=0.5.0" defer></script>
+  <script src="./specimens/examples.js?model=equal-branch-mean" defer></script>
+  <script src="./locale.js?v=0.6.0" defer></script>
+  <script src="./demo.js?v=0.6.0" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inspect" data-translate>Skip to the demo</a>
@@ -169,7 +169,7 @@
       <ol class="method-steps">
         <li><h3 data-translate>Register the layout</h3><p data-translate>Mark the field locations on a genuine layout reference. Align documents to that layout and measure how its fields vary across genuine documents.</p></li>
         <li><h3 data-translate>Learn local evidence</h3><p data-translate>Mark one or two fields that may have been edited in each forged training document. NRSW compares them with the same fields on genuine documents to learn which changes are associated with forgery.</p></li>
-        <li><h3 data-translate>Score and calibrate</h3><p data-translate>The document classifier combines global features with ordered fields, their weighted summary and peak evidence. The detector takes the highest standardized score across the document and available field classifiers. Separate genuine documents set the threshold.</p></li>
+        <li><h3 data-translate>Score and calibrate</h3><p data-translate>The document classifier combines whole-image features with ordered fields, their weighted summary and peak evidence. Each field family contributes its highest available standardized field score. The detector averages the document and available field-family scores. Separate genuine documents set the threshold.</p></li>
       </ol>
     </section>
 

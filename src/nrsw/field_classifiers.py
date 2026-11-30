@@ -8,7 +8,7 @@ from .kernel import AnalyticHead, TrainBatch, TrainingCoordinates, _DocumentBran
 from .schema import PIXEL_DIMENSION
 
 
-METHOD = "NRSW_FIELD_CLASSIFIERS_V1"
+METHOD = "NRSW_EQUAL_WEIGHT_BRANCHES"
 PIXEL_WINDOW_SIDES = (12, 24, 48)
 
 
@@ -119,22 +119,28 @@ class FieldClassifierModel:
         return self.document.layout
 
     def score(self, batch, pixel_features, pixel_available, *, signed_available=None):
-        """Return the maximum available standardized branch score for each image."""
+        """Average the available standardized document and field-family scores."""
         scores = self.document.score(batch)
         pixels, pixel_mask, signed_mask = _measurements(batch, pixel_features, pixel_available, signed_available)
         if self.document_reference is None or not any((*self.signed_heads, *self.pixel_heads)):
             return scores
 
         scores = self.document_reference.standardize(scores)
+        counts = np.ones(len(scores), dtype=np.intp)
         usable_pixels = pixel_mask & np.any(pixels > 0, axis=2)
         for values, available, heads in ((batch.local_features, signed_mask, self.signed_heads),
                                          (pixels, usable_pixels, self.pixel_heads)):
+            family_best = np.full(len(scores), -np.inf)
+            family_available = np.zeros(len(scores), dtype=bool)
             for field, branch in enumerate(heads):
                 measured = available[:, field]
                 if branch is not None and measured.any():
                     branch_scores = branch.reference.standardize(branch.head.score(values[measured, field]))
-                    scores[measured] = np.maximum(scores[measured], branch_scores)
-        return scores
+                    family_best[measured] = np.maximum(family_best[measured], branch_scores)
+                    family_available[measured] = True
+            scores[family_available] += family_best[family_available]
+            counts[family_available] += 1
+        return scores / counts
 
 
 def fit_field_classifiers(training: TrainBatch, coordinates: TrainingCoordinates, pixel_features, pixel_available,

@@ -38,7 +38,7 @@ def stage(detector, output):
         raise ValueError("Detector file inventory does not match the public deployment files")
     model = json.loads((detector / "model/COMPLETION.json").read_bytes())
     cuts = json.loads((detector / "cuts.json").read_bytes())
-    if model.get("schema") != "nrsw.field-classifier-model.v1" or cuts.get("training_identity") != model.get("training_identity"):
+    if model.get("schema") != "nrsw.field-classifier-model.v2" or cuts.get("training_identity") != model.get("training_identity"):
         raise ValueError("The Space needs a fitted field-classifier detector and its own calibration")
     sources["detector/FILES.json"] = manifest
     for name in DETECTOR_FILES:
