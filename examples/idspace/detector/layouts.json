@@ -1,0 +1,11 @@
+{
+  "schema": "nrsw.layout_registry.v1",
+  "layouts": {
+    "idspace-svk": {
+      "layout": "layout.json",
+      "model": "model",
+      "calibration": "cuts.json",
+      "maximum_calibration": "cuts_maximum.json"
+    }
+  }
+}

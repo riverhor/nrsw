@@ -9,8 +9,10 @@
   <title>NRSW · Document forgery detection</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./specimens/examples.js?model=score-rules" defer></script>
-  <script src="./locale.js?v=0.6.1" defer></script>
-  <script src="./demo.js?v=0.6.1" defer></script>
+  <script src="./locale.js?v=0.7.0" defer></script>
+  <script src="./demo.js?v=0.7.0" defer></script>
+  <script src="./study-data.js?v=0.7.0" defer></script>
+  <script src="./study.js?v=0.7.0" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inspect" data-translate>Skip to the demo</a>
@@ -18,6 +20,7 @@
     <div class="shell header-content">
       <a class="brand" href="#top" aria-label="NRSW home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>NRSW</a>
       <nav aria-label="Main navigation">
+        <a href="#study" data-translate>Study results</a>
         <a href="#inspect" data-translate>Demo</a>
         <a id="evaluation-nav" href="#evaluation" hidden data-translate>Evaluation</a>
         <a href="#method" data-translate>Method</a>
@@ -31,21 +34,44 @@
       <div>
         <p class="eyebrow">Normal-Referenced Spectral Weighting</p>
         <h1 id="title" data-translate>Document forgery detection</h1>
-        <p data-translate>Train a detector for a registered layout with a few labeled forgeries. See which fields carry local evidence and how a threshold calibrated on genuine documents affects the decision.</p>
+        <p data-translate>Explore how a fixed detector responds to the strongest field deviation or the NRSW score, then inspect the evidence on an individual document.</p>
       </div>
-      <dl class="fit-summary" id="fit-summary" hidden>
-        <dt data-translate>Genuine training</dt><dd id="genuine-count"></dd>
-        <dt data-translate>Forged training</dt><dd id="forged-count"></dd>
-        <dt data-translate>Genuine calibration</dt><dd id="calibration-count"></dd>
-      </dl>
+    </section>
+
+    <section id="study" class="workbench study" aria-labelledby="study-title">
+      <h2 id="study-title" data-translate>What does local evidence add to a detector?</h2>
+      <p data-translate>Compare a fixed detector with the same detector after adding the spectral peak or the NRSW score. Both additions use the same test documents and genuine calibration records.</p>
+      <div class="study-controls">
+        <label><span data-translate>Test setting</span><select id="study-setting"></select></label>
+        <label><span data-translate>Receiving detector</span><select id="study-detector"></select></label>
+        <label><span data-translate>ROC false-positive rate</span><select id="study-target"><option value="1">1%</option><option value="5" selected>5%</option><option value="10">10%</option></select></label>
+      </div>
+      <div class="study-grid">
+        <figure><svg id="study-roc" role="img" viewBox="0 0 380 246" aria-labelledby="study-roc-title"></svg></figure>
+        <div><p id="study-condition"></p>
+          <table class="study-rates" aria-describedby="study-notes">
+            <thead><tr><th data-translate>Score</th><th data-translate>Miss rate</th><th data-translate>Reduction (pp)</th><th>AUROC</th></tr></thead>
+            <tbody id="study-rows"></tbody>
+          </table>
+          <p id="study-notes" class="muted" data-translate>Brackets show simultaneous 95% intervals within each setting and detector family. A positive reduction means fewer forgeries missed.</p>
+        </div>
+      </div>
+      <p id="study-summary" aria-live="polite"></p>
+      <p id="study-resolution" class="muted" hidden data-translate>The 1% ROC coordinate on CrossVerify is interpolated below the first nonzero false-positive step in each fit.</p>
     </section>
 
     <section id="upload" class="upload workbench" aria-labelledby="upload-title">
       <div id="sample-picker" class="sample-picker" hidden>
         <h2 id="sample-title" data-translate>Try sample documents</h2>
         <p id="sample-count"></p>
+        <dl class="fit-summary" id="fit-summary" aria-label="Gallery fit" hidden>
+          <dt data-translate>Genuine training</dt><dd id="genuine-count"></dd>
+          <dt data-translate>Forged training</dt><dd id="forged-count"></dd>
+          <dt data-translate>Genuine calibration</dt><dd id="calibration-count"></dd>
+        </dl>
         <div class="sample-actions" role="group" aria-labelledby="sample-title">
-          <button id="upload-random" class="quiet-button sample-primary" type="button" data-translate>Try a random sample</button>
+          <button id="figure-example" class="quiet-button sample-primary" type="button" data-translate>Inspect the card in Figure 1</button>
+          <button id="upload-random" class="quiet-button" type="button" data-translate>Try a random sample</button>
           <button id="upload-random-genuine" class="quiet-button" type="button" data-translate>Try an unaltered sample</button>
           <button id="upload-random-forged" class="quiet-button" type="button" data-translate>Try an altered sample</button>
         </div>
@@ -116,7 +142,9 @@
             </dl>
           </div>
           <dl class="decision-values">
-            <div><dt data-translate>Forgery score</dt><dd id="score-value"></dd></div>
+            <div><dt data-translate>Spectral peak in this fit</dt><dd id="peak-value"></dd></div>
+            <div><dt data-translate>Highest-scoring field</dt><dd id="peak-field"></dd></div>
+            <div><dt id="score-rule-name"></dt><dd id="score-value"></dd></div>
             <div><dt data-translate>Threshold</dt><dd id="threshold-value"></dd></div>
           </dl>
           <p class="decision-note" data-translate>Each scoring rule has its own threshold set on separate genuine documents. A score above it flags the document for review.</p>
@@ -155,7 +183,7 @@
     </section>
 
     <section id="evaluation" class="evaluation workbench" aria-labelledby="evaluation-title" hidden>
-      <h2 id="evaluation-title" data-translate>Held-out evaluation</h2>
+      <h2 id="evaluation-title" data-translate>Gallery results at calibrated thresholds</h2>
       <p id="evaluation-scope" class="evaluation-scope"></p>
       <p id="evaluation-protocol" data-translate>The demonstration detector's thresholds were set using 500 separate genuine images. This table reports the observed error rates on its 96 held-out test images, giving equal weight to source groups within each class.</p>
       <table id="evaluation-rates" aria-labelledby="evaluation-title" aria-describedby="evaluation-protocol">

@@ -1,0 +1,4 @@
+# A fitted checkpoint verifies the exact bytes of its parameters, metadata and reference images.
+examples/idspace/detector/** -text
+research_results/*.csv text eol=lf
+site/study-data.js text eol=lf

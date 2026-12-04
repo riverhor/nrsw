@@ -1,26 +1,14 @@
-# Dataset sources
+# Study collections
 
-| Dataset | Material | Source |
+| Collection | Material used in the study | Role |
 | --- | --- | --- |
-| CrossVerify | Generated identity documents and registry cards | [Versioned publisher record and checksums](https://doi.org/10.5281/zenodo.23136723) |
-| IDSpace | Generated Slovak identity cards and simulated scans | [Pinned dataset](https://huggingface.co/datasets/cactuslab/IDSpace/tree/a3de23b950d55a39fbd36cfaee16bd260c4d457d) · [Research paper](https://arxiv.org/abs/2609.03052) |
-| SIDTD | Physical captures of mock identity documents | [Dataset paper and access information](https://doi.org/10.1038/s41597-024-04160-9) |
+| [CrossVerify](https://doi.org/10.5281/zenodo.23136723) | Synthetic fictional ID (A) and registry card (B) with local copy–move edits | B subset, 284 images in 71 records. Full A and full B, 1,920 images in 480 records per layout. The B subset overlaps full B. |
+| [IDSpace](https://huggingface.co/datasets/cactuslab/IDSpace/tree/a3de23b950d55a39fbd36cfaee16bd260c4d457d) | Slovak ID templates and simulated scans with field replacement and text redrawing | 16,210 primary test images in 1,411 source groups, including 5,508 genuine views and 10,702 edited views. |
+| [IDNet Arizona](https://zenodo.org/records/13852757) and [California](https://zenodo.org/records/13854897) | Synthetic driving licences with same-text redraws | Paired comparisons of standalone field scores after exclusion of SVK portrait-key matches. |
+| [Completion certificates](https://data.mendeley.com/datasets/stj9bdvzkm/1) | Ten certificate templates and five digital edit procedures | Estimate peak discrimination when an edit procedure is omitted from training. |
+| [FantasyID](https://zenodo.org/records/17063366) | Paired captures of printed mock IDs with multi-field digital edits | Compare each original capture with its edited counterpart across three layouts. |
+| [MIDV-DM](https://zenodo.org/records/18861850) | Photographs of Albanian and Estonian mock IDs with small character edits | Compare matched captures, the affected fields and the maximum across fields. |
 
-Use the publisher's license and cite the source when redistributing images. The model can also be fitted to other registered layouts using your own reference images and annotations.
+The main paired evaluations fit the standalone peak with 50 genuine references and 15 tagged forgeries. Detector training budgets and permitted local supervision vary by receiver. A fixed receiver retains its training information, scores and test documents when evidence is added. CrossVerify B subset uses 3 fits, full A and B use 36 each, and SVK uses 24. See manuscript Tables 4–6 for source roles, splits and receiver inputs.
 
-## Reproduce a detector or check a paper result
-
-The [IDSpace example](../examples/idspace/README.md) provides a fixed demonstration split and a command to train and evaluate the current detector. To build a detector on your own split, follow the [training guide](training.md). To check the paper's comparisons, use the [aggregate data and verifier](results.md).
-
-### Archived training packages
-
-The table identifies the fitting experiments underlying the archived releases. These self-contained releases use their own environment and original maximum rule. Their standalone scores and associated cutoffs therefore correspond to the maximum control. The paper's equal-weight estimates were recomputed from the matching fitted branch scores on the same splits. Use the [research results](results.md) for the equal-weight endpoints and intervals.
-
-| Evaluation | Archived package |
-| --- | --- |
-| CrossVerify registry-card subset and SIDTD released frames | `Document_detector_training.zip` |
-| CrossVerify full layouts A and B | `CrossVerify_layout_training.zip` |
-| IDSpace original and expanded test populations | `IDSpace_SVK_raw_training_reproduction.zip` |
-| SIDTD native and standardized video frames | `SIDTD_video_training.zip` |
-
-The input images are available from the publishers listed above. The larger study additionally uses the specified splits, encoder checkpoints, fitted branches and paired resampling weights. See each research package for the requirements and fitting roles.
+The [IDSpace gallery example](../examples/idspace/README.md) has its own fixed split and operating thresholds. Obtain raw study images from the publishers and observe their terms. The score-replay archives use anonymous fit and source indices.

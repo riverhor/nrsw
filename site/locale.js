@@ -3,6 +3,41 @@
 const locale = new URLSearchParams(window.location.search).get("lang") === "zh-CN" ? "zh-CN" : "en";
 
 const simplifiedChinese = {
+  "Unknown branch scoring rule.": "无法识别分支计分规则。",
+  "A trace with two scoring rules must use the mean as its base score.": "同时记录两种规则时，基础分数须为等权平均。",
+  "Inspect the card in Figure 1": "查看图 1 中的证件",
+  "Explore how a fixed detector responds to the strongest field deviation or the NRSW score, then inspect the evidence on an individual document.": "先比较同一检测器加入最强字段偏离或 NRSW 分数后的表现，再查看单份文件的字段证据。",
+  "Study results": "研究结果",
+  "What does local evidence add to a detector?": "局部证据能为已有检测器带来什么？",
+  "Compare a fixed detector with the same detector after adding the spectral peak or the NRSW score. Both additions use the same test documents and genuine calibration records.": "比较同一检测器单独使用、加入频谱峰值和加入 NRSW 分数的结果。各组采用相同的留出文件与真件校准记录。",
+  "Test setting": "测试设置",
+  "Receiving detector": "接收检测器",
+  "ROC false-positive rate": "ROC 误报率",
+  "Score": "分数",
+  "Reduction (pp)": "漏判降幅（百分点）",
+  "Brackets show simultaneous 95% intervals within each setting and detector family. A positive reduction means fewer forgeries missed.": "括号为每个设置及检测器类别内的 95% 同时置信区间。正值表示漏判减少。",
+  "The 1% ROC coordinate on CrossVerify is interpolated below the first nonzero false-positive step in each fit.": "每次拟合的首个非零误报步阶均高于 1%，因此 CrossVerify 的 1% ROC 坐标以插值估算。",
+  "Detector alone": "原检测器",
+  "Detector + spectral peak": "检测器 + 频谱峰值",
+  "Detector + NRSW score": "检测器 + NRSW 分数",
+  "Receiver operating characteristic": "受试者工作特征曲线",
+  "False-positive rate (%)": "误报率（%）",
+  "True-positive rate (%)": "真阳性率（%）",
+  "{images} held-out images · {fits} fits · 15 tagged forgeries to fit NRSW": "{images} 张留出图像 · {fits} 次拟合 · 每次用 15 份带字段标注的伪件拟合 NRSW",
+  "At {fpr}% ROC FPR, estimated miss rates fell in {peak} of {total} pairs with the peak and {score} of {total} with the NRSW score.": "在 {fpr}% ROC 误报率下，加入峰值后有 {peak}/{total} 组漏判率估计下降；加入 NRSW 分数后有 {score}/{total} 组下降。",
+  "Spectral peak in this fit": "此模型的频谱峰值",
+  "Highest-scoring field": "峰值所在字段",
+  "Maximum control score": "取最大值的对照分数",
+  "NRSW score": "NRSW 分数",
+  "CrossVerify B subset": "CrossVerify B 子集",
+  "CrossVerify A": "CrossVerify A",
+  "CrossVerify B": "CrossVerify B",
+  "IDSpace SVK": "IDSpace SVK",
+  "Whole-image classifier": "全图分类器",
+  "Historical shared-core classifier": "历史共享核心分类器",
+  "Adapted FLiD": "适配的 FLiD",
+  "DINOv2 patch distance": "DINOv2 图像块距离",
+  "DINOv3 classifier": "DINOv3 分类器",
   "Skip to the demo": "跳转到演示",
   "Demo": "演示",
   "Evaluation": "测试结果",
@@ -84,6 +119,7 @@ const simplifiedChinese = {
   "The scoring rules must report the same false-positive rate targets.": "两种计分规则必须报告相同的误报率目标。",
   "Download this prediction": "下载本次预测",
   "Held-out evaluation": "留出测试结果",
+  "Gallery results at calibrated thresholds": "示例模型在校准阈值下的测试结果",
   "{total} synthetic Slovak identity-card images from IDSpace · {genuine} unaltered · {forged} altered · {groups} source groups": "IDSpace 斯洛伐克身份证合成图像共 {total} 张，未篡改 {genuine} 张，已篡改 {forged} 张，来自 {groups} 个来源组。",
   "The demonstration detector's thresholds were set using 500 separate genuine images. This table reports the observed error rates on its 96 held-out test images, giving equal weight to source groups within each class.": "演示检测器用 500 张独立真件设定各门槛。表中报告其 96 张留出测试图像的实际错误率，每类内部的来源组权重相同。",
   "False-positive target": "目标误报率",
@@ -194,6 +230,12 @@ if (locale === "zh-CN") {
   }
   const languageSwitch = document.getElementById("language-switch");
   languageSwitch.lang = "en";
-  languageSwitch.href = "?lang=en";
+  const link = new URL(location.href);
+  link.searchParams.set("lang", "en");
+  languageSwitch.href = link.href;
   languageSwitch.textContent = "English";
+} else {
+  const link = new URL(location.href);
+  link.searchParams.set("lang", "zh-CN");
+  document.getElementById("language-switch").href = link.href;
 }

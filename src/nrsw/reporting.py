@@ -24,12 +24,13 @@ def trace(model, dataset, calibration: Calibration | None, *, score_rule="mean")
     for identifier, score, valid in zip(batch.ids, scores, batch.local_valid, strict=True):
         weights, energies = next(complete) if valid else (None, None)
         rows.append({"id": identifier, "title": identifier, "note": "", "edited_fields": [],
-                     "score": float(score), "weights": weights.tolist() if valid else None,
+                     "score": float(score), "spectral_peak": float(energies.max()) if valid else 0.0,
+                     "weights": weights.tolist() if valid else None,
                      "energies": energies.tolist() if valid else None})
     cuts = [] if calibration is None else sorted(calibration.cuts.values(), key=lambda cut: cut.eta)
     counts = model.metadata["role_counts"]
     return {"dataset": "custom", "layout": model.layout.layout_id, "training_identity": model.training_identity,
-            "fields": list(model.layout.fields),
+            "score_rule": score_rule, "fields": list(model.layout.fields),
             "examples": rows, "training": {"genuine": counts["N"] + counts["BANK"],
             "forged": counts["F"], "calibration": cuts[0].n if cuts else 0},
             "thresholds": [{"fpr": cut.eta, "threshold": cut.threshold} for cut in cuts if cut.available]}

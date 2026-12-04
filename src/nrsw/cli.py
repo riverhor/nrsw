@@ -9,6 +9,7 @@ import numpy as np
 from . import __version__
 from .api import DEFAULT_FPRS, Calibration, calibrate, evaluate, fit, load_model, predict, save_model
 from .reporting import trace, write_json
+from .peak import combine_scores, fit_peak, score_peak
 from .preparation import prepare_manifest
 from .schema import load_feature_dataset
 
@@ -96,6 +97,34 @@ def _evaluate(args):
     return _output(result, args.output)
 
 
+def _peak(args):
+    data = load_feature_dataset(args.features)
+    normal = (data.roles == "anchor") & data.local_valid
+    forged = (data.roles == "support") & data.local_valid
+    query = np.isin(data.roles, ("calibration", "evaluation", "inference"))
+    if not query.any():
+        raise ValueError("provide calibration, evaluation or inference rows to score")
+    model = fit_peak(data.local_features[normal], data.local_features[forged],
+                     data.candidate_mask[forged], estimator=args.estimator)
+    values = score_peak(model, data.local_features[query], complete=data.local_valid[query])
+    rows = [{"id": str(key), "role": str(role), "complete": bool(valid), "peak": float(peak)}
+            for key, role, valid, peak in zip(data.ids[query], data.roles[query], data.local_valid[query], values, strict=True)]
+    return _output({"estimator": args.estimator, "genuine_references": int(normal.sum()),
+                    "tagged_forgeries": int(forged.sum()), "rows": rows}, args.output)
+
+
+def _combine(args):
+    with np.load(args.scores, allow_pickle=False) as packet:
+        values = combine_scores(packet["calibration"], packet["scores"])
+        result = {"scores": values.tolist()}
+        if "ids" in packet:
+            ids = packet["ids"]
+            if ids.ndim != 1 or len(ids) != len(values) or len(np.unique(ids)) != len(ids):
+                raise ValueError("provide a unique ID for each query row")
+            result["ids"] = [str(value) for value in ids]
+    return _output(result, args.output)
+
+
 def _route(args):
     from .registry import LayoutRegistry
     from .vision import encoder_options
@@ -137,6 +166,18 @@ def build_parser():
     parser = argparse.ArgumentParser(description="Train and use NRSW document forgery detectors.")
     parser.add_argument("--version", action="version", version=f"nrsw {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
+
+    peak = commands.add_parser("peak", help="fit a standalone field peak from anchors and tagged supports, then score held-out rows")
+    peak.add_argument("--features", type=Path, required=True, help="role-labelled feature dataset (.npz)")
+    peak.add_argument("--estimator", choices=("spectral", "diagonal"), default="spectral")
+    peak.add_argument("--output", type=Path, help="raw peak scores by ID and role (.json)")
+    peak.set_defaults(handler=_peak)
+
+    combine = commands.add_parser("combine", help="average component scores standardized on genuine calibration documents")
+    combine.add_argument("--scores", type=Path, required=True,
+                         help="NPZ with calibration and scores matrices in matching component order and optional query ids")
+    combine.add_argument("--output", type=Path, help="combined scores (.json)")
+    combine.set_defaults(handler=_combine)
 
     prepare = commands.add_parser("prepare", help="split images by source-document group")
     prepare.add_argument("--input", type=Path, required=True)

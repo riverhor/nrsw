@@ -152,7 +152,9 @@ function validate(data) {
     }
   }
   validateThresholds(data.thresholds);
+  verify(data.score_rule === undefined || ["mean", "maximum"].includes(data.score_rule), "Unknown branch scoring rule.");
   if (data.score_variants !== undefined) {
+    verify(data.score_rule !== "maximum", "A trace with two scoring rules must use the mean as its base score.");
     const alternative = data.score_variants?.maximum;
     verify(alternative && Array.isArray(alternative.scores) &&
       alternative.scores.length === data.examples.length && alternative.scores.every(Number.isFinite),
@@ -502,6 +504,13 @@ function showDecision() {
   const decision = byId("decision-value");
   decision.textContent = t(hasCut ? (review ? "Flagged for review" : "Not flagged") : "Score only");
   decision.closest(".decision").classList.toggle("review", review);
+  const measured = sample.energies?.length === trace.fields.length && sample.energies.every(Number.isFinite);
+  const peak = measured ? Math.max(...sample.energies) : 0;
+  const peakFields = measured ? trace.fields.filter((_, i) => sample.energies[i] === peak) : [];
+  byId("peak-value").textContent = numberFormat.format(peak);
+  byId("peak-field").textContent = peakFields.length ? peakFields.map(fieldLabel).join(", ") : t("Unavailable");
+  const rule = trace.score_variants ? scoreRuleSelect.value : (trace.score_rule ?? "mean");
+  byId("score-rule-name").textContent = t(rule === "maximum" ? "Maximum control score" : "NRSW score");
   byId("score-value").textContent = numberFormat.format(score);
   byId("threshold-value").textContent = hasCut ? numberFormat.format(threshold) : t("Unavailable");
 }
@@ -526,8 +535,10 @@ function showRandomSample(label, subset) {
   const sample = choices[Math.floor(Math.random() * choices.length)];
   drawn.add(sample);
   lastRandomSample = sample;
+  showGallerySample(specimen, sample, trace && currentCut()?.fpr);
+}
 
-  const fpr = trace && currentCut()?.fpr;
+function showGallerySample(specimen, sample, fpr) {
   if (trace !== specimen) useTrace(specimen);
   const cut = specimen.thresholds.findIndex((entry) => entry.fpr === fpr);
   if (cut >= 0) thresholdSelect.value = cut;
@@ -536,6 +547,16 @@ function showRandomSample(label, subset) {
   showDocument();
   byId("demo-title").focus();
 }
+
+byId("figure-example").addEventListener("click", () => {
+  const specimen = builtIn.get("specimen");
+  const sample = specimen?.examples.find(row => row.id === "card-2-forged");
+  if (!sample) return;
+  if (pendingUpload) cancelUpload();
+  showGallerySample(specimen, sample, 0.01);
+  scoreRuleSelect.value = "mean";
+  scoreRuleSelect.dispatchEvent(new Event("change"));
+});
 
 function matchingAlteredSamples() {
   const specimen = builtIn.get("specimen");
@@ -650,6 +671,11 @@ function isLoopback(host) {
 }
 
 function predictionApi() {
+  if (location.protocol === "file:") return;
+  if (isLoopback(location.hostname)) {
+    if (new URLSearchParams(location.search).get("inference") !== "local") return;
+    return {base: new URL("/", location.href), gradio: false};
+  }
   const settings = document.querySelector('meta[name="nrsw-prediction-api"]');
   const configured = settings.content.trim();
   if (!configured && !isLoopback(location.hostname)) return;

@@ -2,6 +2,22 @@
 
 This split trains a Slovak identity-card detector using the gallery's training and evaluation records. It contains 50 genuine references, 225 additional genuine training images, 15 tagged training forgeries, 500 separate genuine calibration images and 96 held-out test images. The fixed demonstration split represents one fit of the current equal-weight detector.
 
+## Score a gallery image locally
+
+The `detector` directory contains the fitted classifier, its two sets of calibration cutoffs and the two reference images used to align a card. The reference images retain the publisher’s attribution. [Source and licence](detector/ATTRIBUTION.md)
+
+Use a CUDA environment matching the recorded `detector/EXTRACTOR.json` and install the pinned image-extraction dependencies in `deploy/space/requirements.txt`. From the repository root, install the project, start the local gallery and open the printed address. Select a JPEG from `site/specimens` to compare its freshly calculated peak, NRSW score and maximum control with the saved gallery example. The image is processed on the local machine.
+
+```console
+python -m pip install -r deploy/space/requirements.txt
+python -m pip install .
+python examples/idspace/serve.py --allow-download
+```
+
+If you already have the pinned encoders, supply `--sd-snapshot path/to/sd15 --mobile-weights path/to/mobilenet_v3_small-047dcff4.pth`. The static comparisons and saved gallery also work without these encoders.
+
+## Refit on the gallery split
+
 From the repository root, install the vision dependencies and prepare the image files. By default, the first command downloads the two official Slovak archives from the [pinned IDSpace dataset](https://huggingface.co/datasets/cactuslab/IDSpace/tree/a3de23b950d55a39fbd36cfaee16bd260c4d457d). They total about 6.2 GB. To reuse local copies, append `--archives path/to/archives` or `--images path/to/extracted/images`.
 
 ```console

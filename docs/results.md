@@ -1,49 +1,30 @@
-# Research results
+# Paired detector results
 
-NRSW estimates a spectral peak that measures the largest field departure on a genuine-reference scale. Its document classifier uses the peak with the ordered field descriptors, the evidence-weighted field summary and whole-image features. The final forgery score averages the scaled document score and the available field-family scores. Each field family contributes its highest available scaled field score. Genuine calibration documents set the screening cutoff.
+The primary question is how the same receiver performs with and without evidence from a few field-tagged forgeries. Let **R** denote the fixed receiver, **T** the maximum genuine-referenced field score and **S** the NRSW classifier score. For each fit, the receiver and the added component are standardized separately on the same genuine calibration documents, using their means and population standard deviations. The combination averages those two standardized scores. RQ1 adds S. RQ2 adds T and tests how the spectral estimator produces it. RQ3 examines editing and capture conditions.
 
-## Contribution of the peak
+## Individual receivers
 
-On the original 16,210 IDSpace test images, replacing only the diagonal peak with the spectral peak reduced misses by 12.03, 7.66 and 5.46 percentage points at ROC false-positive-rate targets of 1%, 5% and 10%. Replacing only the weights reduced misses by 4.47, 3.14 and 2.27 points. Switching to spectral weights when the spectral peak was already in use reduced misses by a further 0.56, 0.34 and 0.21 points.
+Tables 7 and 10 in the manuscript compare seven primary receivers in each of four settings. PSCC-Net and MVSS-Net contribute four released-model pairs each. TruFor contributes one on the CrossVerify B subset. The B subset and full B share source records.
 
-The peak-only substitution had a positive reduction in all 27 comparisons across the original images, a common quality-85 JPEG refit and that re-encoding evaluated with the original fits. These comparisons covered three score rules and three ROC targets. Reductions ranged from 3.07 to 28.97 percentage points, with all paired pointwise 95% intervals above zero. The reduction from replacing the peak exceeded that from replacing the weights alone in each comparison.
+| ROC false-positive rate | Pairs with fewer estimated misses after adding T | Pairs with fewer estimated misses after adding S |
+| ---: | ---: | ---: |
+| 1% | 35/37 | 37/37 |
+| 5% | 37/37 | 37/37 |
+| 10% | 37/37 | 37/37 |
 
-## Adding the full score to other detectors
+At 5% ROC FPR, the median relative reduction in the receiver’s miss rate across 37 pairs was **50.91% with T** and **78.87% with S**. For example, DINOv2 patch distance on full CrossVerify A missed 33.39% before addition, 29.73% with T and 2.78% with S. On IDSpace SVK the corresponding rates were 93.83%, 12.20% and 15.04%. Percentage-point changes are the arithmetic difference between the two rates. Relative reductions divide this change by the original rate.
 
-Within each fit, the scores from each detector were standardized on the same genuine calibration documents, then averaged. The comparison added the final NRSW forgery score to unchanged partner scores on the same test records.
+Within-setting simultaneous 95% intervals had positive lower bounds for 23 of 28 primary comparisons with T and 26 of 28 with S at 5% ROC FPR. All nine released-model comparisons had positive lower bounds for both additions. These counts compare with R. A comparison against the better of R and T answers a different question (Table 11). Full CrossVerify A also illustrates the 1% exceptions for T with DINOv2 patch distance and IDEAL. The 1% CrossVerify rates use interpolation within fits.
 
-| ROC FPR target | Pairs with lower observed miss rate | Reduction range (percentage points) | Positive simultaneous 95% intervals |
-| ---: | ---: | ---: | ---: |
-| 1% | 330/330 | 1.56–90.00 | 263 |
-| 5% | 330/330 | 2.19–95.00 | 235 |
-| 10% | 330/330 | 2.03–85.00 | 228 |
+## Evidence and operating conditions
 
-The two label-budget cohorts each contributed 127 fixed partner sets, the two full CrossVerify layouts each contributed 31, and each of two SIDTD frame extractions contributed seven. Each evaluation setting defines a separate family of simultaneous intervals. The paired bootstrap conditions on the fitted models and the training and calibration selections.
+- The seven primary receivers make 28 comparisons. Table 12 partitions the change after adding T into gained and lost detection weight on the same held-out forgeries. Both quantities can be positive even when the overall miss rate falls.
+- RQ1 also considers 292 sets of two or more receivers in the original rosters. Supplementary Section S2 compares additional sets on the full CrossVerify layouts. These combinations reuse receivers and records.
+- RQ2 compares the spectral peak with a diagonal estimator on the same genuine references and tagged fields. Table 9 distinguishes cross-coordinate information in the editing contrast from that in the genuine reference metric.
+- RQ3 includes IDNet and completion-certificate layouts and paired captures from FantasyID and MIDV-DM. Small character replacements on MIDV-DM frequently leave the highest-scoring field elsewhere on the card. The manuscript reports these results separately from the 37 primary and released-model pairs.
 
-## Screening and score rules
+## Use the data
 
-| Evaluation | Equal-weight NRSW | Maximum control | Document-only control |
-| --- | ---: | ---: | ---: |
-| CrossVerify full layout A | 9.80 | 9.79 | 57.28 |
-| CrossVerify full layout B | 18.06 | 18.32 | 24.10 |
-| CrossVerify registry-card subset | 20.19 | 19.56 | 25.04 |
-| IDSpace combined, 28,326 images | 11.30 | 14.75 | 8.25 |
-| SIDTD, common input dimensions | 0.00 | 3.33 | 0.00 |
+[Paired ROC rates and simultaneous intervals](../research_results/paired_rates.csv) · [Gained and lost detection weight](../research_results/detection_changes.csv) · [Reproduction instructions](reproduction.md)
 
-Cells give miss rates (%) at the 5% ROC FPR target. Held-out operating points at independent genuine thresholds are given separately. CrossVerify estimates at 1% ROC FPR are interpolated below the first positive FPR step. SIDTD uses physical captures of mock cards, with measurable class-related differences in capture conditions.
-
-## Download and check the estimates
-
-All files contain aggregate data. Percentage points are indicated by `_pp`, and percentage values by `_pct`. Blank operating-point cells indicate an unavailable estimate. In SIDTD, `maximum_of_20` denotes a descriptive cutoff at the highest score of 20 genuine recordings.
-
-| Data | Contents |
-| --- | --- |
-| [Peak substitution](../research_results/peak_substitution.csv) | 27 controlled comparisons and two paired contrasts per row |
-| [Full spectral estimator](../research_results/full_spectral_estimator.csv) | Full-test contrasts and regularization sensitivity |
-| [Paired score addition](../research_results/paired_score_addition.csv) | 330 partner sets at three targets and all three rules, with pointwise and simultaneous intervals |
-| [Partner ROC rates](../research_results/partner_combination_roc_rates.csv) and [calibrated rates](../research_results/partner_combination_calibrated_rates.csv) | Absolute miss rates and calibrated operating points |
-| [Held-out rates](../research_results/held_out_rates.csv) and [label budgets](../research_results/training_budget_rates.csv) | Absolute rates and pointwise intervals by cohort, method and budget |
-| [JPEG controls](../research_results/jpeg_control_rates.csv) | Original images, additional encoding and refitting, and additional encoding with the original fits and thresholds |
-| [Field recovery](../research_results/field_recovery.csv) | Summed interpolated miss contributions and mean rates from 384 dependent contexts |
-
-Run `python research_results/verify.py` from the repository root to check the paired reductions against the released ROC rates and summarize the reported totals. This check uses the saved intervals. Re-estimating those intervals requires the original score and resampling data. See [dataset sources and archived training packages](datasets.md) for fitting and evaluation materials.
+The gallery demonstrates screening with a cutoff set on genuine documents. The study display evaluates ROC coordinates across fits. Its AUROC uses all original ROC vertices, the interactive line is sampled more densely at low FPR, and its markers use the exact calculated operating points.
