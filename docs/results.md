@@ -23,4 +23,6 @@ For each setting, compare R + S with the lower of the two individual miss rates 
 
 The combination reduces misses relative to R in both settings. On CrossVerify A, R also helps S to recover detections. On IDSpace, averaging the weak patch-distance score with S introduces more misses than it recovers relative to S. The [paired detection changes](../research_results/detection_changes.csv) quantify recovered and newly missed forgery weight at each ROC target. Positive net change means fewer misses.
 
+When the receiver already combined two or more detectors, adding S lowered estimated misses at 5% FPR in each of the 292 original sets. The simultaneous intervals favored addition in 207 sets. These sets reuse the same detectors and held-out documents. [Supporting comparisons](reproduction.md#supporting-comparisons)
+
 The [interactive demo](../site/index.html) draws fit-averaged ROC curves and marks the exact operating points. AUROC uses all original ROC vertices. The gallery illustrates a separate IDSpace fit at a genuine-calibrated cutoff. [Study reproduction](reproduction.md)

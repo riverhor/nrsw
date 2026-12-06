@@ -26,6 +26,18 @@ From the extracted `NRSW_paired_evidence.zip` directory, run `python experiment.
 
 For the released forensic receivers on full CrossVerify A, full B and IDSpace SVK, run `python paired_replay.py --workers 4` inside `Released_detector_score_replay.zip`. Its README identifies the original families and inputs for the other settings. The full reconstruction uses 2,048 bootstrap draws on the primary settings and 4,096 on additional collections. Dataset and training scopes are given in the [collection guide](datasets.md).
 
+## Supporting comparisons
+
+The companion materials retain the original scope of each study. Use their README commands from the extracted directory.
+
+| Scientific comparison | Companion files |
+| --- | --- |
+| Adding S to existing sets of detectors | `NRSW_paired_evidence.zip`, `Additional_receiver_combinations.zip` |
+| Tagged versus genuine-only evidence, matched diagonal estimator and covariance cross-terms | `Genuine_only_peak_replay.zip`, `Matched_metric_and_recipient_replay.zip`, `Matrix_component_replay.zip` |
+| Standalone peaks, gains across tagged-forgery budgets, alternative genuine references and ridge settings | `Spectral_peak_score_replay.zip`, `Peak_addition_evidence.zip`, `Peak_sensitivity_replay.zip` |
+| Omitted edits, acquisition, matched/common JPEG encoding and source-matched photographed edits | `IDSpace_edit_transfer_replay.zip`, `Peak_experiment_replay.zip`, `Additional_collection_scores.zip`, `Photographed_field_measurements.zip` |
+| Thresholds chosen on a disjoint genuine group and their observed screening errors | `Disjoint_threshold_score_replay.zip` |
+
 ## Publishing the online demo
 
 GitHub Pages serves the root of the `gh-pages` branch. For a release, verify the tagged checkout, then copy the contents of its `site/` directory to a fresh checkout of `gh-pages`. Inspect the diff and push a normal fast-forward commit using the publishing account. After the branch build completes, compare the deployed `index.html`, `study-data.js` and gallery scripts with the tagged assets, then exercise a sample in the public demo.
