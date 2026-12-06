@@ -29,8 +29,9 @@ def stage(detector, output):
     output = output.resolve()
     sources = {name: SPACE / name for name in ("app.py", "requirements.txt", "README.md")}
     sources["LICENSE"] = REPOSITORY / "LICENSE"
-    for source in sorted((REPOSITORY / "src" / "nrsw").glob("*.py")):
-        sources[f"nrsw/{source.name}"] = source
+    source_root = REPOSITORY / "src"
+    for source in sorted((source_root / "nrsw").rglob("*.py")):
+        sources[source.relative_to(source_root).as_posix()] = source
     manifest = (detector / "FILES.json").resolve(strict=True)
     if not manifest.is_relative_to(detector):
         raise ValueError("Detector file inventory points outside the fitted model directory")
