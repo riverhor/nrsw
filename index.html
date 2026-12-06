@@ -9,10 +9,10 @@
   <title>NRSW · Document forgery detection</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./specimens/examples.js?model=score-rules" defer></script>
-  <script src="./locale.js?v=0.7.0" defer></script>
-  <script src="./demo.js?v=0.7.0" defer></script>
-  <script src="./study-data.js?v=0.7.0" defer></script>
-  <script src="./study.js?v=0.7.0" defer></script>
+  <script src="./locale.js?v=0.8.0" defer></script>
+  <script src="./demo.js?v=0.8.0" defer></script>
+  <script src="./study-data.js?v=0.8.0" defer></script>
+  <script src="./study.js?v=0.8.0" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inspect" data-translate>Skip to the demo</a>
@@ -40,7 +40,7 @@
 
     <section id="study" class="workbench study" aria-labelledby="study-title">
       <h2 id="study-title" data-translate>What does local evidence add to a detector?</h2>
-      <p data-translate>Compare a fixed detector with the same detector after adding the spectral peak or the NRSW score. Both additions use the same test documents and genuine calibration records.</p>
+      <p data-translate>Compare the fixed detector and NRSW individually, then add the peak or the NRSW score to the detector on the same held-out documents.</p>
       <div class="study-controls">
         <label><span data-translate>Test setting</span><select id="study-setting"></select></label>
         <label><span data-translate>Receiving detector</span><select id="study-detector"></select></label>
@@ -53,7 +53,8 @@
             <thead><tr><th data-translate>Score</th><th data-translate>Miss rate</th><th data-translate>Reduction (pp)</th><th>AUROC</th></tr></thead>
             <tbody id="study-rows"></tbody>
           </table>
-          <p id="study-notes" class="muted" data-translate>Brackets show simultaneous 95% intervals within each setting and detector family. A positive reduction means fewer forgeries missed.</p>
+          <p id="study-better" aria-live="polite"></p>
+          <p id="study-notes" class="muted" data-translate>Reductions in the table use the detector alone as the reference. Brackets give simultaneous 95% intervals. Positive values indicate fewer misses.</p>
         </div>
       </div>
       <p id="study-summary" aria-live="polite"></p>

@@ -8,8 +8,8 @@
   const figure = document.getElementById("study-roc");
   const rows = document.getElementById("study-rows");
   const format = new Intl.NumberFormat(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  const names = {receiver: "Detector alone", plus_peak: "Detector + spectral peak", plus_nrsw: "Detector + NRSW score"};
-  const styles = {receiver: ["#526273", "6 4"], plus_peak: ["#337b87", "2 2"], plus_nrsw: ["#9a482d", "none"]};
+  const names = {receiver: "Detector alone", nrsw: "NRSW score alone", plus_peak: "Detector + spectral peak", plus_nrsw: "Detector + NRSW score"};
+  const styles = {receiver: ["#526273", "6 4"], nrsw: ["#735687", "9 3 2 3"], plus_peak: ["#337b87", "2 2"], plus_nrsw: ["#9a482d", "none"]};
   const arms = Object.keys(names);
 
   function appendSvg(tag, attrs, label) {
@@ -34,7 +34,7 @@
     }
     appendSvg("line", {x1: left, x2: right, y1: bottom, y2: top, stroke: "#abb9be", "stroke-dasharray": "2 4"});
     appendSvg("line", {x1: x(target), x2: x(target), y1: bottom, y2: top, stroke: "#9caaa9"});
-    const keys = ["receiver_fnr_pct", "receiver_peak_fnr_pct", "receiver_full_fnr_pct"];
+    const keys = ["receiver_fnr_pct", "nrsw_alone_fnr_pct", "receiver_peak_fnr_pct", "receiver_full_fnr_pct"];
     arms.forEach((arm, index) => {
       const vertices = detector.roc[arm].vertices;
       const path = vertices.map(([xp, yp], i) => (i ? "L" : "M") + x(xp).toFixed(2) + " " + y(yp).toFixed(2)).join(" ");
@@ -52,7 +52,7 @@
     const detector = setting.detectors[receiverSelect.value];
     const target = targetSelect.value;
     const current = detector.rates[target];
-    const keys = ["receiver_fnr_pct", "receiver_peak_fnr_pct", "receiver_full_fnr_pct"];
+    const keys = ["receiver_fnr_pct", "nrsw_alone_fnr_pct", "receiver_peak_fnr_pct", "receiver_full_fnr_pct"];
     rows.replaceChildren();
     arms.forEach((arm, index) => {
       const tr = document.createElement("tr");
@@ -60,11 +60,11 @@
       name.scope = "row";
       const swatch = document.createElement("i");
       swatch.style.borderColor = styles[arm][0];
-      swatch.style.borderTopStyle = ["dashed", "dotted", "solid"][index];
+      swatch.style.borderTopStyle = ["dashed", "dashed", "dotted", "solid"][index];
       name.append(swatch, t(names[arm]));
       tr.append(name);
-      const prefix = index === 1 ? "peak" : "nrsw";
-      const delta = index === 0 ? "—" : format.format(current[prefix + "_reduction_pp"]) + " [" +
+      const prefix = arm === "plus_peak" ? "peak" : "nrsw";
+      const delta = index < 2 ? "—" : format.format(current[prefix + "_reduction_pp"]) + " [" +
         format.format(current[prefix + "_low95_pp"]) + ", " + format.format(current[prefix + "_high95_pp"]) + "]";
       for (const val of [format.format(current[keys[index]]) + "%", delta, format.format(detector.roc[arm].auroc)]) {
         const td = document.createElement("td");
@@ -73,15 +73,19 @@
       }
       rows.append(tr);
     });
+    document.getElementById("study-better").textContent = t("Reduction versus the better of the two single scores (R or S): {delta} pp [95% simultaneous interval {low}, {high}].")
+      .replace("{delta}", format.format(current.better_reduction_pp))
+      .replace("{low}", format.format(current.better_low95_pp))
+      .replace("{high}", format.format(current.better_high95_pp));
     chart(detector, Number(target));
     const all = settings.flatMap(s => Object.values(s.detectors).map(d => d.rates[target]));
     const counts = ["peak_reduction_pp", "nrsw_reduction_pp"].map(k => all.filter(r => r[k] > 0).length);
-    const condition = t("{images} held-out images · {fits} fits · 15 tagged forgeries to fit NRSW")
+    const condition = t("{images} held-out views · {fits} fits · 15 tagged forgeries per fit")
       .replace("{images}", setting.test_images.toLocaleString(locale)).replace("{fits}", setting.fits);
     document.getElementById("study-condition").textContent = condition;
     document.getElementById("study-summary").textContent = t("At {fpr}% ROC FPR, estimated miss rates fell in {peak} of {total} pairs with the peak and {score} of {total} with the NRSW score.")
       .replace("{fpr}", target).replace("{peak}", counts[0]).replace("{score}", counts[1]).replaceAll("{total}", all.length);
-    document.getElementById("study-resolution").hidden = target !== "1" || setting.id === "idspace_svk";
+    document.getElementById("study-resolution").hidden = target !== "1" || !setting.id.startsWith("crossverify");
   }
 
   function receivers() {
