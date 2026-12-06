@@ -81,7 +81,7 @@ def score_peak(model, fields, *, complete=None):
 
 
 def combine_scores(genuine_calibration, scores):
-    """Add fixed detector scores using Eq. (15).
+    """Average detector scores after standardizing each on genuine calibration documents.
 
     Each matrix has one row per document and one column per score in the same
     order. Use independent genuine calibration rows from the same fit for all

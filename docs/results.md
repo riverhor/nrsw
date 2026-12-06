@@ -1,30 +1,26 @@
-# Paired detector results
+# What does the spectral evidence add?
 
-The primary question is how the same receiver performs with and without evidence from a few field-tagged forgeries. Let **R** denote the fixed receiver, **T** the maximum genuine-referenced field score and **S** the NRSW classifier score. For each fit, the receiver and the added component are standardized separately on the same genuine calibration documents, using their means and population standard deviations. The combination averages those two standardized scores. RQ1 adds S. RQ2 adds T and tests how the spectral estimator produces it. RQ3 examines editing and capture conditions.
+The study holds the receiving detector **R** fixed and fits NRSW with 15 field-tagged forgeries per fit. **T** denotes the standalone spectral peak and **S** the NRSW score. Both additions average two scores after standardizing each on the same held-out genuine calibration documents. A comparison with S alone tests whether a detector also adds useful information to NRSW.
 
-## Individual receivers
-
-Tables 7 and 10 in the manuscript compare seven primary receivers in each of four settings. PSCC-Net and MVSS-Net contribute four released-model pairs each. TruFor contributes one on the CrossVerify B subset. The B subset and full B share source records.
-
-| ROC false-positive rate | Pairs with fewer estimated misses after adding T | Pairs with fewer estimated misses after adding S |
+| ROC false-positive rate | Lower estimated miss rate with R + T than with R | Lower estimated miss rate with R + S than with R |
 | ---: | ---: | ---: |
-| 1% | 35/37 | 37/37 |
-| 5% | 37/37 | 37/37 |
-| 10% | 37/37 | 37/37 |
+| 1% | 81/84 | 84/84 |
+| 5% | 83/84 | 84/84 |
+| 10% | 84/84 | 84/84 |
 
-At 5% ROC FPR, the median relative reduction in the receiver’s miss rate across 37 pairs was **50.91% with T** and **78.87% with S**. For example, DINOv2 patch distance on full CrossVerify A missed 33.39% before addition, 29.73% with T and 2.78% with S. On IDSpace SVK the corresponding rates were 93.83%, 12.20% and 15.04%. Percentage-point changes are the arithmetic difference between the two rates. Relative reductions divide this change by the original rate.
+The 84 pairs combine ten fixed detectors in each of four CrossVerify and IDSpace settings with eleven in each of four additional collections: IDNet, completion certificates, FantasyID and MIDV-DM. All eight settings include PSCC-Net, MVSS-Net and TruFor. The registry-card subset and the full CrossVerify B setting overlap. In the additional collections, the reported setting averages over the tested layouts or templates.
 
-Within-setting simultaneous 95% intervals had positive lower bounds for 23 of 28 primary comparisons with T and 26 of 28 with S at 5% ROC FPR. All nine released-model comparisons had positive lower bounds for both additions. These counts compare with R. A comparison against the better of R and T answers a different question (Table 11). Full CrossVerify A also illustrates the 1% exceptions for T with DINOv2 patch distance and IDEAL. The 1% CrossVerify rates use interpolation within fits.
+At 5% ROC FPR the median relative reduction in the receiver’s miss rate was 58.60% with T and 76.27% with S. The peak-only exception was TruFor on FantasyID, where the estimated miss rate rose from 0.95% to 1.05%. With S added, that rate was 0.83%. These are point estimates. Uncertainty for each comparison is available in the [paired data](../research_results/paired_rates.csv).
 
-## Evidence and operating conditions
+## Comparing the combination with each constituent
 
-- The seven primary receivers make 28 comparisons. Table 12 partitions the change after adding T into gained and lost detection weight on the same held-out forgeries. Both quantities can be positive even when the overall miss rate falls.
-- RQ1 also considers 292 sets of two or more receivers in the original rosters. Supplementary Section S2 compares additional sets on the full CrossVerify layouts. These combinations reuse receivers and records.
-- RQ2 compares the spectral peak with a diagonal estimator on the same genuine references and tagged fields. Table 9 distinguishes cross-coordinate information in the editing contrast from that in the genuine reference metric.
-- RQ3 includes IDNet and completion-certificate layouts and paired captures from FantasyID and MIDV-DM. Small character replacements on MIDV-DM frequently leave the highest-scoring field elsewhere on the card. The manuscript reports these results separately from the 37 primary and released-model pairs.
+For each setting, compare R + S with the lower of the two individual miss rates at the same false-positive rate after averaging over fits. At 5%, R + S had the lower estimate in 17 pairs, tied in one and had a higher estimate in 66. The paired simultaneous 95% intervals favored the combination in five, favored the better single score in 19 and included zero in 60.
 
-## Use the data
+| Setting, DINOv2 patch distance, 5% ROC FPR | R | S | R + T | R + S | Reduction versus better of R and S, pp [95% simultaneous interval] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CrossVerify A | 33.39% | 9.80% | 29.73% | 2.78% | 7.03 [2.78, 11.27] |
+| IDSpace SVK | 93.83% | 10.92% | 12.20% | 15.04% | −4.12 [−5.61, −2.63] |
 
-[Paired ROC rates and simultaneous intervals](../research_results/paired_rates.csv) · [Gained and lost detection weight](../research_results/detection_changes.csv) · [Reproduction instructions](reproduction.md)
+The combination reduces misses relative to R in both settings. On CrossVerify A, R also helps S to recover detections. On IDSpace, averaging the weak patch-distance score with S introduces more misses than it recovers relative to S. The [paired detection changes](../research_results/detection_changes.csv) quantify recovered and newly missed forgery weight at each ROC target. Positive net change means fewer misses.
 
-The gallery demonstrates screening with a cutoff set on genuine documents. The study display evaluates ROC coordinates across fits. Its AUROC uses all original ROC vertices, the interactive line is sampled more densely at low FPR, and its markers use the exact calculated operating points.
+The [interactive demo](../site/index.html) draws fit-averaged ROC curves and marks the exact operating points. AUROC uses all original ROC vertices. The gallery illustrates a separate IDSpace fit at a genuine-calibrated cutoff. [Study reproduction](reproduction.md)

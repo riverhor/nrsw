@@ -162,10 +162,12 @@ def _output(result, path):
 
 def build_parser():
     from .vision import add_encoder_options, add_vision_commands
+    from .photographed import add_commands as add_photographed_commands
 
     parser = argparse.ArgumentParser(description="Train and use NRSW document forgery detectors.")
     parser.add_argument("--version", action="version", version=f"nrsw {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
+    add_photographed_commands(commands)
 
     peak = commands.add_parser("peak", help="fit a standalone field peak from anchors and tagged supports, then score held-out rows")
     peak.add_argument("--features", type=Path, required=True, help="role-labelled feature dataset (.npz)")

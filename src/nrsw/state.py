@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 from . import kernel
-from .field_classifiers import METHOD, PIXEL_DIMENSION, FieldClassifierModel, FieldHead, TailReference
+from .schema import AUGMENTED_PIXEL_DIMENSION, PIXEL_DIMENSION
+from .field_classifiers import METHOD, FieldClassifierModel, FieldHead, TailReference
 
 SCHEMA = 'nrsw.joint-model.v1'
 FIELD_SCHEMA = 'nrsw.field-classifier-model.v2'
@@ -52,7 +53,10 @@ def _validate(model, *, field_only=False):
 
         if model.document_reference is not None:
             check_reference(model.document_reference)
-        for heads, width in ((model.signed_heads, model.layout.d), (model.pixel_heads, PIXEL_DIMENSION)):
+        pixel_width = model.metadata.get("pixel_dimension", PIXEL_DIMENSION)
+        if pixel_width not in (PIXEL_DIMENSION, AUGMENTED_PIXEL_DIMENSION):
+            raise ValueError("Unsupported fitted pixel dimension")
+        for heads, width in ((model.signed_heads, model.layout.d), (model.pixel_heads, pixel_width)):
             if type(heads) is not tuple or len(heads) != model.layout.m:
                 raise ValueError('Field heads must follow the fitted layout')
             for branch in heads:

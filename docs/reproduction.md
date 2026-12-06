@@ -1,19 +1,16 @@
 # Reproduce the study
 
-The standalone spectral peak (T) and the NRSW classifier score (S) are separate inputs to the additions in Tables 10 and 7, respectively. Both comparisons keep the existing receiver R fixed. The following entry points reproduce different stages of the study.
+| Starting material | Reader command or companion |
+| --- | --- |
+| Published table and browser curves | Run `python research_results/verify.py`. This checks all 252 operating points for four score arms, paired intervals and per-forgery detection changes. |
+| Calibration and test scores, source groups and original fit assignments | Run the score reconstruction below. It computes all 336 fit-averaged ROC curves, AUROCs, target miss rates and recovered/lost detection weights for both additions. |
+| Archived bootstrap scores, original calibration and source draws | Use the two inference companions below to recompute the matched full-score and released-detector comparisons. |
+| Publisher images, field geometry and original split assignments | For the CrossVerify and IDSpace peak and classifier refits, follow `Standalone_peak_from_images.zip` and `Full_NRSW_from_images.zip`. For the two photographed MIDV-DM layouts, use the [original fit manifests and commands](../examples/midv-dm/README.md). |
+| IDSpace specimen gallery | Follow the [gallery fitting instructions](../examples/idspace/README.md) to reproduce its own split and decisions. |
 
-| Start with | Output | Entry point |
-| --- | --- | --- |
-| Aggregate CSV and browser data supplied with this repository | Check each displayed FNR, the ROC targets, interval counts, headline relative reductions and detection-weight changes | `python research_results/verify.py` |
-| Archived genuine calibration and held-out scores | Reconstruct R, R+T and R+S ROC curves for all 37 pairs and the three FPR targets. Recompute changes in detection weight (Table 12). Attach the archived statistical tests. | `python research_results/rebuild.py /path/to/archives --output rebuilt` |
-| Archived scores, support assignments and paired bootstrap draws | Recompute within-setting simultaneous intervals and adjusted tests from the same fits | Commands below |
-| Publisher images, original field tags and split manifests | Refit the spectral and diagonal peak estimators, then compare each fit’s calibration and test scores with its archived scores | `Standalone_peak_from_images.zip` in the companion study materials |
-| Publisher images and original classifier fit roles | Refit the document and field classifiers and check their equal-weight NRSW score on the CrossVerify B subset, full A, full B and the 24 IDSpace SVK fits | `Full_NRSW_from_images.zip` in the companion study materials |
-| IDSpace gallery split and publisher images | Fit the gallery detector, calibrate its thresholds and evaluate its own held-out records | [Gallery training and evaluation](../examples/idspace/README.md) |
+## Score reconstruction
 
-## Numerical reconstruction
-
-Use Python 3.11 or later with NumPy. The reference score replay uses NumPy 2.4.4. Keep the companion ZIPs intact in a common directory. The aggregate and browser-data build reads `Full_NRSW_score_replay.zip` and `Paired_score_tests.zip` and checks their digests before using them. The latter supplies the published inference annotations.
+Place `NRSW_paired_evidence.zip` and `Released_detector_score_replay.zip` from the companion deposit in one directory. The repository includes `research_results/peak_inputs.zip`, containing the 221 matching anonymous peak packets. The reconstruction checks both input manifests, derives the rates from per-document scores, and compares them numerically with the archived paired tables. Interval endpoints and adjusted p-values are read from their respective inference results. Reference NumPy is 2.4.4.
 
 ```console
 python -m pip install numpy==2.4.4
@@ -21,19 +18,14 @@ python research_results/rebuild.py /path/to/archives --output rebuilt
 python research_results/verify.py --root rebuilt
 ```
 
-The first command below runs inside an extracted copy of `Full_NRSW_score_replay.zip`. It checks receiver and addition intervals at 1%, 5% and 10% ROC FPR. The second command runs inside the `statistics` directory extracted from `Paired_score_tests.zip`. The archive directory must also contain `Spectral_peak_score_replay.zip`.
+Each of the eight settings includes R alone, S alone, R + T and R + S. The receiver scores come from archived detector outputs on the same records. The replay uses source-balanced test weights, fit-specific genuine calibration, ties at ROC thresholds, and the published fold, support and layout averages. It yields estimates at 1%, 5% and 10% ROC false-positive rates. On CrossVerify, the first target can lie below the first nonzero empirical false-positive step.
 
-```console
-python -B run.py --output /path/to/full-score-check --workers 4 --include-peak-intervals
-python -B replay_tests.py /path/to/archives /path/to/full-score-check /path/to/test-check --workers 4
-```
+## Paired inference
 
-The published ROC curves average fit-specific, source-balanced curves by the held-out forged-source counts. At tied scores the ROC interpolation assigns a common fractional detection weight. The two inputs to score addition use genuine calibration means and population standard deviations within each fit. Images, support fits and settings that share sources remain paired in the reported comparisons.
+From the extracted `NRSW_paired_evidence.zip` directory, run `python experiment.py --workers 4` and then `python inference.py`. This reproduces the better-of-R-and-S intervals for all eight settings. The projection uses paired differences for both constituent scores, with simultaneous adjustment over receivers and the three FPR targets within each setting. The same archive includes the original detector-combination and per-forgery transition analyses.
 
-## Raw-image reconstruction
+For the released forensic receivers on full CrossVerify A, full B and IDSpace SVK, run `python paired_replay.py --workers 4` inside `Released_detector_score_replay.zip`. Its README identifies the original families and inputs for the other settings. The full reconstruction uses 2,048 bootstrap draws on the primary settings and 4,096 on additional collections. Dataset and training scopes are given in the [collection guide](datasets.md).
 
-The raw-image archive specifies the upstream image revisions, publisher checksums, original fit roles, field geometry, frozen visual weights, environment and reader commands. Use each layout’s original train, genuine calibration and test assignments. Recomputed raw-image scores may differ at floating-point precision across hardware. The archive checks those scores against the companion score arrays.
+## Publishing the online demo
 
-For the NRSW score S, use the original classifier roles in `Full_NRSW_from_images.zip`. The reader covers 3 CrossVerify subset fits, 36 fits per full CrossVerify layout and 24 IDSpace SVK fits. The SVK image command includes measurement and fitting, while `idspace-fit --measurements` starts from checksum-verified measurements.
-
-The fixed detectors supplying R are archived in the score-addition experiment. Replaying their outputs reconstructs their contribution to the comparisons. An individual prediction from the gallery uses the gallery’s fitted classifier and its own calibration cutoff.
+GitHub Pages serves the root of the `gh-pages` branch. For a release, verify the tagged checkout, then copy the contents of its `site/` directory to a fresh checkout of `gh-pages`. Inspect the diff and push a normal fast-forward commit using the publishing account. After the branch build completes, compare the deployed `index.html`, `study-data.js` and gallery scripts with the tagged assets, then exercise a sample in the public demo.

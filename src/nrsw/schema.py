@@ -17,6 +17,7 @@ import numpy as np
 
 FEATURE_SCHEMA = "nrsw.features.v1"
 PIXEL_DIMENSION = 7
+AUGMENTED_PIXEL_DIMENSION = PIXEL_DIMENSION + 2 * (5 + 8 + 20)
 ROLES = {"anchor", "bank", "support", "calibration", "evaluation", "inference"}
 ARRAY_NAMES = (
     "global_features", "local_features", "global_mobile", "local_valid",
@@ -132,8 +133,10 @@ class FeatureDataset:
         if (self.pixel_features is None) != (self.pixel_available is None):
             raise ValueError("pixel_features and pixel_available must be supplied together")
         if self.pixel_features is not None:
-            if self.pixel_features.shape != (*z.shape[:2], PIXEL_DIMENSION) or self.pixel_available.shape != z.shape[:2]:
-                raise ValueError("pixel features and availability must have shapes [N,m,7] and [N,m]")
+            families = self.metadata.get("extractor", {}).get("measurement_families") if isinstance(self.metadata, dict) and isinstance(self.metadata.get("extractor"), dict) else None
+            width = AUGMENTED_PIXEL_DIMENSION if families == ["colour", "clone", "noise"] else PIXEL_DIMENSION
+            if self.pixel_features.shape != (*z.shape[:2], width) or self.pixel_available.shape != z.shape[:2]:
+                raise ValueError(f"pixel features and availability must have shapes [N,m,{width}] and [N,m]")
             if not np.isfinite(self.pixel_features).all() or np.any(self.pixel_features < 0):
                 raise ValueError("pixel features must be finite and nonnegative")
         if self.field_available is not None:

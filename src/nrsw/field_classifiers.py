@@ -5,7 +5,7 @@ import hashlib
 import numpy as np
 
 from .kernel import AnalyticHead, TrainBatch, TrainingCoordinates, _DocumentBranch, _fit_document_branch, fit_head
-from .schema import PIXEL_DIMENSION
+from .schema import AUGMENTED_PIXEL_DIMENSION, PIXEL_DIMENSION
 
 
 METHOD = "NRSW_EQUAL_WEIGHT_BRANCHES"
@@ -74,9 +74,9 @@ def _measurements(batch, pixel_features, pixel_available, signed_available):
     shape = (len(batch), batch.layout.m)
     pixels = np.asarray(pixel_features, dtype=np.float64)
     pixel_mask = np.asarray(pixel_available)
-    if (pixels.shape != (*shape, PIXEL_DIMENSION) or not np.isfinite(pixels).all() or (pixels < 0).any()
+    if (pixels.ndim != 3 or pixels.shape[:2] != shape or pixels.shape[2] not in (PIXEL_DIMENSION, AUGMENTED_PIXEL_DIMENSION) or not np.isfinite(pixels).all() or (pixels < 0).any()
             or pixel_mask.shape != shape or pixel_mask.dtype != np.bool_):
-        raise ValueError("pixel fields require finite nonnegative [N,m,7] descriptors and a boolean [N,m] mask")
+        raise ValueError("pixel fields require finite nonnegative [N,m,7] or [N,m,73] descriptors and a boolean [N,m] mask")
     if signed_available is None:
         signed_mask = np.broadcast_to(batch.local_valid[:, None], shape)
     else:
@@ -124,6 +124,8 @@ class FieldClassifierModel:
             raise ValueError("score rule must be mean or maximum")
         scores = self.document.score(batch)
         pixels, pixel_mask, signed_mask = _measurements(batch, pixel_features, pixel_available, signed_available)
+        if pixels.shape[2] != self.metadata.get("pixel_dimension", PIXEL_DIMENSION):
+            raise ValueError("pixel dimension differs from the trained classifier")
         if self.document_reference is None or not any((*self.signed_heads, *self.pixel_heads)):
             return scores
 
@@ -171,5 +173,7 @@ def fit_field_classifiers(training: TrainBatch, coordinates: TrainingCoordinates
     for values in (signed_mask, batch.local_features[signed_mask], pixel_mask, pixels[pixel_mask]):
         digest.update(values.tobytes())
     metadata = {"method": METHOD, **coordinates.metadata, "coordinate_training_identity": coordinates.training_identity}
+    if pixels.shape[2] != PIXEL_DIMENSION:
+        metadata["pixel_dimension"] = pixels.shape[2]
     return FieldClassifierModel(document, document_reference, signed_heads, pixel_heads,
                                 digest.hexdigest(), metadata)

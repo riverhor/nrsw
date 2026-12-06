@@ -9,6 +9,8 @@ nrsw --version
 
 The first image run can download the pinned encoder weights with `--allow-download`. Use the same weights, device, precision, batch settings and geometry for training and prediction. The commands below use locally cached CUDA weights. On CPU use `--device cpu --precision fp32` and the full-precision Stable Diffusion weights.
 
+For photographs with original-coordinate document corners, see [the raw photographed-document workflow](../examples/midv-dm/README.md). It fits the conditional field measurements and reproduces the source assignments of the photographed-document study.
+
 ## Prepare your images
 
 Prepare one layout at a time. In the [image manifest](data.md#image-manifest), use `label: 0` for genuine images and `label: 1` for forgeries. Give related images the same `group` and merge groups linked by a donor document. For each forgery eligible for training, mark one or two fields that may have been edited, such as `surname` or `given_name`. Test images need genuine or forged labels. To score a new image, supply the image and its layout.
@@ -39,3 +41,7 @@ nrsw predict-image --image data/query.png --layout data/layout.json --model runs
 - At the default `--delta 0.05`, calibrating thresholds for 1%, 5% and 10% FPR requires at least 299, 59 and 29 independent genuine groups, respectively. `UNAVAILABLE_NO_FINITE_RANK` means the chosen target needs more genuine calibration groups. To inspect scores alone, run `predict` on a feature file without `--calibration`.
 
 To reuse features, run `nrsw extract`, `nrsw train`, `nrsw calibrate`, `nrsw evaluate` and `nrsw predict` separately. Each command accepts `--help`. To score several queries at once, pass an `inference` manifest to `extract --manifest`, then score the resulting file with `predict --features`. The [feature file format](data.md#feature-files) also accepts features you compute yourself.
+
+## Interpreting a local field score
+
+A value of one means the field energy equals the scale fitted from the genuine reference documents. The field scale and the positive spectral directions are estimated jointly. The probability of exceeding a given score on a new genuine document requires independent calibration. Calibrating the maximum on genuine documents preserves dependence among fields within a document.

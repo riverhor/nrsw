@@ -2,16 +2,16 @@
 
 [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md)
 
-A few marked forgeries show which changes exceed the normal variation of the same field on genuine documents. NRSW estimates that variation per registered field and retains the strongest field score as the **spectral peak (T)**. The **NRSW score (S)** also uses document context and the available field classifiers. The study measures what happens to a fixed detector **R** when either score is added.
+A few marked forgeries show which changes exceed the normal variation of the same field on genuine documents. NRSW estimates that variation per registered field and takes the strongest field score as its **spectral peak**. When the original photograph supplies enough exterior information, the standalone score **T** also incorporates calibrated JPEG evidence. The **NRSW score (S)** also uses document context and the available field classifiers. The study measures what happens to a fixed detector **R** when either score is added.
 
 | Question | Where to start |
 | --- | --- |
-| How does detection change across the study settings? | Open [the local demo](site/index.html) and select a receiver, setting and ROC false-positive rate. Compare R, R + T and R + S on the same test documents. |
+| How does detection change across the study settings? | Open [the local demo](site/index.html) and select a receiver, setting and ROC false-positive rate. Compare R, S, R + T and R + S on the same test documents. |
 | Which field produced the peak in an individual document? | Open the sample gallery on the same page. Select one of 200 synthetic IDSpace cards to inspect its field evidence and screening decision. |
 | Can I reproduce the results from scores or images? | Use the [study reproduction guide](docs/reproduction.md) for the original fits and the [IDSpace example](examples/idspace/README.md) for the separate gallery fit. |
 | How do I apply it to my own registered layout? | See the [training guide](docs/training.md), [data formats](docs/data.md) and [dataset sources](docs/datasets.md). |
 
-At 5% and 10% ROC false-positive rates, adding T or S lowered the estimated miss rate in all 37 detector–setting pairs on CrossVerify and IDSpace. At 5%, the median relative reduction in the receiver’s miss rate was 50.91% for T and 78.87% for S. The [paired results](docs/results.md) include the 1% target, the uncertainty intervals and the limits observed for small edits in photographed documents.
+Across six collections, adding S lowered estimated misses in all 84 detector–setting pairs at both 5% and 10% ROC false-positive rates. Adding T lowered them in 83/84 and 84/84 pairs, respectively. At 5%, simultaneous intervals favored combining R and S over the better single score in five pairs, favored the single score in 19 and included zero in 60. [Paired results and uncertainty](docs/results.md)
 
 ## Run the demo and check the results
 
